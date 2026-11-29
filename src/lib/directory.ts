@@ -400,3 +400,8 @@ export function entriesByKind(kind: DirectoryKind): DirectoryEntry[] {
 export function entriesByBranch(branch: DirectoryBranch): DirectoryEntry[] {
   return loadDirectoryEntries().filter(e => e.branch === branch);
 }
+
+/** The detail page of the entry with this slug, if there is one. */
+export function directoryHref(slug: string): string | undefined {
+  return loadDirectoryEntries().find(e => e.slug === slug)?.detailHref;
+}
