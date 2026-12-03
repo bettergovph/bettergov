@@ -155,6 +155,7 @@ and `www.bettergov.ph` custom domains and uses that account's namespaces:
 | --- | --- |
 | `FOREX_KV` | `a1151781bef24f3092aa3ddefe86aac5` |
 | `WEATHER_KV` | `7e1c950bb42d4282b13e3e9524ce5335` |
+| `STATUS_KV` | No ID in `wrangler.jsonc`: `wrangler deploy` provisions it on first deploy |
 
 `BROWSER_KV` is not provisioned on this account, so the routes that need it
 answer `503`. Local development uses local storage, not the remote account.
@@ -258,6 +259,29 @@ Fetches currency exchange rates directly from Bangko Sentral ng Pilipinas (BSP) 
 - **Endpoints**:
   - `/api/forex` - Fetches from API if needed
   - `/forex` - Reads only from KV store
+
+### Service status (`api/service-status.ts`)
+
+Checks whether each online government service in `src/data/services/*.json`
+is live, under maintenance or down, for the `/services/status` page and the
+badges on `/services`.
+
+- **Schedule**: the `*/5 * * * *` cron checks the next 25 URLs, so each service
+  is checked about every 45 minutes. The hourly cron still runs weather and forex.
+- **KV Store**: `STATUS_KV`, one `service-status:v1` snapshot with the last 24
+  results per URL.
+- **Endpoint**: `GET /api/service-status`
+- **How a state is decided** (`lib/service-status/classify.ts`): many sites
+  serve their maintenance page with HTTP 200, so the page title, headings and
+  short-page text are read for maintenance notices in English and Filipino.
+  A site that blocks automated checks (401/403/429 or a bot-protection
+  challenge) is shown as "can't check automatically", never as down. A site
+  is shown as down only after two failed checks in a row.
+- **Identity**: requests send `User-Agent: BetterGovPH-StatusBot/1.0
+  (+https://bettergov.ph/services/status)`. The checker does not imitate a
+  browser or try to get past bot protection.
+- **Adding a service category file**: import it in
+  `lib/service-status/targets.ts`; a test fails until you do.
 
 ### 4. BetterGov Chatbot proxy (`api/assistant.ts`)
 
@@ -409,6 +433,7 @@ The following data is stored in Cloudflare KV with these keys:
 
 - Weather data: `philippines_weather`
 - Currency exchange rates: `bsp_exchange_rates`
+- Service status snapshot: `service-status:v1` (in `STATUS_KV`)
 
 ### D1 Database
 

@@ -18,12 +18,23 @@ import {
 import { Env } from './types';
 import { withRequestSecurity } from './lib/request-security';
 import { onRequest as searchRequest } from './api/search';
+import {
+  scheduled as getServiceStatusScheduled,
+  onRequest as serviceStatusRequest,
+  STATUS_CRON,
+} from './api/service-status';
 
 // Export the scheduled handlers
 export { scheduled as scheduled_getWeather } from './api/weather';
 export { scheduled as scheduled_getForex } from './api/forex';
+export { scheduled as scheduled_getServiceStatus } from './api/service-status';
 
-type BindingName = 'WEATHER_KV' | 'FOREX_KV' | 'BROWSER_KV' | 'BETTERGOV_DB';
+type BindingName =
+  | 'WEATHER_KV'
+  | 'FOREX_KV'
+  | 'BROWSER_KV'
+  | 'STATUS_KV'
+  | 'BETTERGOV_DB';
 
 /**
  * Bindings are provisioned per Cloudflare account and declared in
@@ -36,6 +47,7 @@ const ROUTE_BINDINGS: Record<string, BindingName[]> = {
   '/api/forex': ['FOREX_KV'],
   '/forex': ['FOREX_KV'],
   '/api/crawl': ['BROWSER_KV', 'BETTERGOV_DB'],
+  '/api/service-status': ['STATUS_KV'],
 };
 
 function missingBindings(env: Env, names: BindingName[]): BindingName[] {
@@ -58,6 +70,11 @@ function notConfigured(missing: BindingName[]): Response {
 // Handler for HTTP requests
 export default {
   async scheduled(controller: ScheduledController, env: Env): Promise<void> {
+    if (controller.cron === STATUS_CRON) {
+      if (env.STATUS_KV) await getServiceStatusScheduled(controller, env);
+      else console.warn('[scheduled] STATUS_KV not declared; skipping status');
+      return;
+    }
     console.log('Scheduled update');
     if (env.WEATHER_KV) await getWeatherScheduled(controller, env);
     else console.warn('[scheduled] WEATHER_KV not declared; skipping weather');
@@ -114,6 +131,10 @@ export default {
         return response;
       }
 
+      if (path === '/api/service-status') {
+        return serviceStatusRequest({ request, env });
+      }
+
       if (path === '/api/report-hotline') {
         const response = await reportHotlineRequest({ request, env, ctx });
         return response;
@@ -141,8 +162,14 @@ export default {
               'crawl',
               'report-hotline',
               'assistant',
+              'service-status',
             ],
             endpoints: [
+              {
+                path: '/api/service-status',
+                description:
+                  'Latest live / maintenance / down status of every online government service, checked on a schedule',
+              },
               {
                 path: '/api/weather',
                 description:
@@ -316,6 +343,7 @@ export default {
             '/api/report-hotline',
             '/api/assistant',
             '/api/assistant/stream',
+            '/api/service-status',
             '/weather',
             '/forex',
           ],

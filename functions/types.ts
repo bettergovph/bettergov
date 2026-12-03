@@ -9,6 +9,7 @@ export interface Env {
   WEATHER_KV: KVNamespace;
   FOREX_KV: KVNamespace;
   BROWSER_KV: KVNamespace;
+  STATUS_KV: KVNamespace;
 
   // D1 Database
   BETTERGOV_DB: D1Database;
