@@ -5,6 +5,9 @@
  * Worker are built separately.
  */
 
+import { useEffect, useState } from 'react';
+import { fetchWithCache } from './api';
+
 export type ServiceState =
   | 'operational'
   | 'maintenance'
@@ -44,3 +47,64 @@ export const STATE_DESCRIPTIONS: Record<DisplayState, string> = {
     'The site blocks automated checks, so we can’t tell from here. It may still work in your browser.',
   pending: 'This service has not been checked yet.',
 };
+
+export interface ServiceStatusResult {
+  state: ServiceState;
+  reason: string;
+  httpStatus: number | null;
+  responseMs: number;
+  checkedAt: string;
+  consecutiveFailures: number;
+  /** Oldest first, at most 24 checks. */
+  history: { t: string; s: ServiceState }[];
+}
+
+export interface ServiceStatusResponse {
+  /** When the last batch of checks ran; null before the first one. */
+  updatedAt: string | null;
+  /** About how often each service is checked. */
+  checkEveryMinutes: number;
+  /** Keyed by the service's `url`, exactly as in src/data/services. */
+  results: Record<string, ServiceStatusResult>;
+}
+
+/** Results change every few minutes, so keep them briefly. */
+const STATUS_CACHE_MS = 2 * 60 * 1000;
+
+export const fetchServiceStatus = (): Promise<ServiceStatusResponse> =>
+  fetchWithCache('/api/service-status', STATUS_CACHE_MS);
+
+export function useServiceStatus(): {
+  status: ServiceStatusResponse | null;
+  error: boolean;
+  loading: boolean;
+} {
+  const [status, setStatus] = useState<ServiceStatusResponse | null>(null);
+  const [error, setError] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    fetchServiceStatus()
+      .then(data => {
+        if (active) setStatus(data);
+      })
+      .catch(() => {
+        if (active) setError(true);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  return { status, error, loading };
+}
+
+/** The state to show for a service URL, or 'pending' before its first check. */
+export const displayStateFor = (
+  status: ServiceStatusResponse | null,
+  url: string
+): DisplayState => status?.results[url]?.state ?? 'pending';

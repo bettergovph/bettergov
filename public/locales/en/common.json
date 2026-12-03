@@ -137,5 +137,48 @@
     "title": "News is coming soon",
     "body": "Our news feed is under maintenance while we set it up for BetterGov.ph. In the meantime, you can read the latest government news on the Philippine News Agency website.",
     "link": "Go to the Philippine News Agency"
+  },
+  "serviceStatus": {
+    "title": "Service status",
+    "lede": "Is the online government service you need working right now? We check every service listed on BetterGov.ph on a schedule and show whether it is live, under maintenance or down.",
+    "lastChecked": "Last checked",
+    "cadence": "each service about every {{n}} min",
+    "unavailableTag": "Status unavailable",
+    "unavailableTitle": "We can’t load the latest status right now.",
+    "unavailableBody": "The services below may still be working. Try again in a few minutes.",
+    "noChecksYet": "The first checks are still running. Status will appear here shortly.",
+    "allClear": "No reported problems: every service we could check is live.",
+    "problems": "{{down}} down, {{maintenance}} under maintenance and {{degraded}} having issues.",
+    "filterLabel": "Filter by status",
+    "all": "All services",
+    "searchLabel": "Search services or agencies",
+    "searchPlaceholder": "Search services or agencies…",
+    "clearSearch": "Clear search",
+    "loading": "Loading status…",
+    "noMatches": "No services match this filter.",
+    "clearFilters": "Clear filters",
+    "opensNewTab": "(opens in a new tab)",
+    "checked": "Checked",
+    "notChecked": "Not checked yet",
+    "howLabel": "How we check",
+    "how1": "A BetterGov.ph checker visits each service’s link on a schedule. Many government sites show a maintenance page while still answering normally, so we also read the page’s title and headings for notices such as “Under maintenance” or “Pansamantalang hindi available”.",
+    "how2": "A service is marked down only after it fails two checks in a row. Some sites block automated visitors; we show those as “Can’t check”, which says nothing about whether the site works. It may open fine in your browser.",
+    "how3": "This page is unofficial and may lag behind the real status by up to an hour. For announcements, check the agency’s own website or social media.",
+    "state": {
+      "operational": "Live",
+      "maintenance": "Maintenance",
+      "degraded": "Having issues",
+      "down": "Down",
+      "unverified": "Can’t check",
+      "pending": "Not checked yet"
+    },
+    "meaning": {
+      "operational": "The site answered normally.",
+      "maintenance": "The site says it is under maintenance or temporarily unavailable.",
+      "degraded": "The site was slow or failed once; we are checking it again.",
+      "down": "The site failed two checks in a row.",
+      "unverified": "The site blocks automated checks, so we can’t tell from here. It may still work in your browser.",
+      "pending": "This service has not been checked yet."
+    }
   }
 }
