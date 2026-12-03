@@ -72,7 +72,9 @@ const MAINTENANCE_PHRASES: RegExp[] = [
   /\bsystem\s+(?:upgrade|optimi[sz]ation)\b/i,
   /\bwe(?:'|’)?ll\s+be\s+(?:right\s+)?back\b/i,
   /\bbe\s+right\s+back\b/i,
-  /\b(?:site|system|portal|service)\s+(?:is\s+)?(?:currently\s+)?(?:down|offline|unavailable)\b/i,
+  // "is" is required: a bare "Service Unavailable" is the stock 503 page
+  // (Apache, nginx), which says nothing about maintenance.
+  /\b(?:site|system|portal|service)\s+is\s+(?:currently\s+)?(?:down|offline|unavailable)\b/i,
   // Filipino
   /\bpansamantalang\s+(?:hindi|sarado|nakasara|ihihinto|itinigil)\b/i,
   /\bisinasailalim\s+sa\s+(?:maintenance|pagsasaayos)\b/i,
@@ -85,6 +87,14 @@ const BARE_MAINTENANCE =
 
 const MAINTENANCE_PATH =
   /(?:^|[/_.-])(?:maintenance|maint|offline|unavailable|sorry)(?:[/_.-]|$)/i;
+
+/**
+ * Hosting placeholders for an app that has been stopped or suspended. These
+ * mean the service is off, whatever status code comes with them (Azure
+ * answers its stopped-app page with HTTP 403).
+ */
+const STOPPED_APP_TITLES =
+  /^(?:web app - unavailable|error 403 - this web app is stopped\.?|account suspended|site not found)$/i;
 
 /** Pages that bot-protection services show instead of the site. */
 const CHALLENGE_MARKERS: RegExp[] = [
@@ -169,7 +179,10 @@ function maintenanceRedirect(redirects: string[]): string | null {
 
 const ERROR_REASONS: Record<NetworkErrorKind, string> = {
   dns: 'The address could not be found (DNS error)',
-  tls: 'The secure connection failed (certificate or TLS error)',
+  // Several government sites (BIR eFPS, PHIVOLCS) send an incomplete
+  // certificate chain: browsers repair it, strict server clients refuse it.
+  // That is not proof the site is down, so it is reported as unverified.
+  tls: 'Our checker could not make a secure connection, often because the site’s security certificate is incomplete. It may still open in your browser',
   timeout: 'The site did not answer within 15 seconds',
   connection: 'The site refused or dropped the connection',
   too_many_redirects: 'The site redirected too many times',
@@ -211,18 +224,35 @@ export function classify(
   }
 
   if (observation.kind === 'error') {
-    if (observation.errorKind === 'too_many_redirects') {
-      return ok('unverified', ERROR_REASONS.too_many_redirects);
+    if (
+      observation.errorKind === 'too_many_redirects' ||
+      observation.errorKind === 'tls'
+    ) {
+      return ok('unverified', ERROR_REASONS[observation.errorKind]);
     }
     return failure(ERROR_REASONS[observation.errorKind], previousFailures);
   }
 
   const { httpStatus: status, page, responseMs } = observation;
 
-  if (isChallengePage(page) || BLOCKED_STATUS.has(status)) {
+  if (STOPPED_APP_TITLES.test(page.title.trim())) {
+    return failure(
+      `The site shows its host’s “${quote(page.title)}” page: the app is stopped (HTTP ${status})`,
+      previousFailures
+    );
+  }
+
+  if (isChallengePage(page)) {
     return ok(
       'unverified',
-      `The site blocks automated checks (HTTP ${status}), so we can't tell from here`
+      'The site shows a bot-protection page to automated checks, so we can’t tell from here'
+    );
+  }
+
+  if (BLOCKED_STATUS.has(status)) {
+    return ok(
+      'unverified',
+      `The site blocks automated checks (HTTP ${status}), so we can’t tell from here`
     );
   }
 
@@ -245,12 +275,13 @@ export function classify(
 
   if (status >= 500) {
     // Cloudflare answers a Worker's failed subrequest with these codes.
+    if (status === 525 || status === 526) {
+      return ok('unverified', ERROR_REASONS.tls);
+    }
     const edgeReason: Record<number, string> = {
       522: ERROR_REASONS.timeout,
       524: ERROR_REASONS.timeout,
       523: ERROR_REASONS.connection,
-      525: ERROR_REASONS.tls,
-      526: ERROR_REASONS.tls,
       530: ERROR_REASONS.dns,
     };
     return failure(

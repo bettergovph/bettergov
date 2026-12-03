@@ -75,6 +75,49 @@ describe('extractPageSignals', () => {
   });
 });
 
+// Cases seen on real service URLs on 2026-12-03.
+describe('classify, real-world pages', () => {
+  it('treats the stock Apache 503 page as a server error, not maintenance', () => {
+    const apache503 = `<html><head><title>503 Service Unavailable</title></head><body>
+      <h1>Service Unavailable</h1>
+      <p>The server is temporarily unable to service your request due to maintenance downtime or capacity problems. Please try again later.</p>
+      </body></html>`;
+    expect(classify(response(apache503, { httpStatus: 503 })).state).toBe(
+      'degraded'
+    );
+    expect(classify(response(apache503, { httpStatus: 503 }), 1).state).toBe(
+      'down'
+    );
+  });
+
+  it('reports an Azure stopped-app page as a failure even with HTTP 403', () => {
+    const azure =
+      '<html><head><title>Web App - Unavailable</title></head><body><h1>Error 403 - This web app is stopped.</h1></body></html>';
+    const result = classify(response(azure, { httpStatus: 403 }), 1);
+    expect(result.state).toBe('down');
+    expect(result.reason).toContain('app is stopped');
+  });
+
+  it('reports F5 and reCAPTCHA interstitials served with 200 as unverified', () => {
+    const f5 =
+      '<title>Request Rejected</title><body>The requested URL was rejected. Please consult with your administrator.</body>';
+    const recaptcha =
+      '<title>Checking your browser - reCAPTCHA</title><body>Checking your browser before accessing www.pagibigfund.gov.ph ...</body>';
+    for (const page of [f5, recaptcha]) {
+      const result = classify(response(page));
+      expect(result.state).toBe('unverified');
+      expect(result.reason).toContain('bot-protection page');
+    }
+  });
+
+  it('never marks a certificate problem as down', () => {
+    expect(classify(networkError('tls'), 5).state).toBe('unverified');
+    expect(classify(response('', { httpStatus: 526 }), 5).state).toBe(
+      'unverified'
+    );
+  });
+});
+
 describe('classify', () => {
   it('reports a 200 maintenance page like ORUS as maintenance', () => {
     const result = classify(response(ORUS_MAINTENANCE));

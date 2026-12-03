@@ -113,6 +113,44 @@ describe('checkUrl', () => {
     ).resolves.toMatchObject({ kind: 'error', errorKind: 'dns' });
   });
 
+  it('tells a dead hostname from a certificate problem with a DNS lookup', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const opaque = new Error('internal error; reference = abc123');
+    const doh = (body: object) =>
+      new Response(JSON.stringify(body), {
+        headers: { 'Content-Type': 'application/dns-json' },
+      });
+
+    const certIssue = vi
+      .fn<typeof fetch>()
+      .mockRejectedValueOnce(opaque)
+      .mockResolvedValueOnce(
+        doh({ Status: 0, Answer: [{ type: 1, data: '203.0.113.5' }] })
+      );
+    await expect(
+      checkUrl('https://efps.bir.gov.ph/', certIssue)
+    ).resolves.toMatchObject({ kind: 'error', errorKind: 'tls' });
+    expect(String(certIssue.mock.calls[1][0])).toBe(
+      'https://cloudflare-dns.com/dns-query?name=efps.bir.gov.ph&type=A'
+    );
+
+    const deadHost = vi
+      .fn<typeof fetch>()
+      .mockRejectedValueOnce(opaque)
+      .mockResolvedValueOnce(doh({ Status: 3 }));
+    await expect(
+      checkUrl('https://gone.gov.ph/', deadHost)
+    ).resolves.toMatchObject({ kind: 'error', errorKind: 'dns' });
+
+    const lookupFails = vi
+      .fn<typeof fetch>()
+      .mockRejectedValueOnce(opaque)
+      .mockRejectedValueOnce(new Error('offline'));
+    await expect(
+      checkUrl('https://unknown.gov.ph/', lookupFails)
+    ).resolves.toMatchObject({ kind: 'error', errorKind: 'other' });
+  });
+
   it('does not read the body of a non-HTML answer', async () => {
     const fetchImpl = vi.fn<typeof fetch>().mockResolvedValue(
       new Response('%PDF-1.7 under maintenance', {

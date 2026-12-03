@@ -60,6 +60,39 @@ function errorKindOf(error: unknown): NetworkErrorKind {
   return 'other';
 }
 
+const DOH_URL = 'https://cloudflare-dns.com/dns-query';
+
+/**
+ * Whether a hostname has an address, via DNS over HTTPS. Workers report a
+ * DNS failure, an expired certificate and an incomplete certificate chain
+ * with the same opaque "internal error", so this tells them apart.
+ * Returns null when the lookup itself fails.
+ */
+export async function hostResolves(
+  host: string,
+  fetchImpl: typeof fetch = fetch
+): Promise<boolean | null> {
+  try {
+    const response = await fetchImpl(
+      `${DOH_URL}?name=${encodeURIComponent(host)}&type=A`,
+      {
+        headers: { Accept: 'application/dns-json' },
+        signal: AbortSignal.timeout(5_000),
+      }
+    );
+    if (!response.ok) return null;
+    const body = (await response.json()) as {
+      Status: number;
+      Answer?: unknown[];
+    };
+    if (body.Status === 3) return false; // NXDOMAIN
+    if (body.Status !== 0) return null;
+    return (body.Answer?.length ?? 0) > 0;
+  } catch {
+    return null;
+  }
+}
+
 /** Read at most maxBytes of a body, then stop downloading the rest. */
 async function readHead(
   body: ReadableStream<Uint8Array> | null,
@@ -149,9 +182,20 @@ export async function checkUrl(
       page: extractPageSignals(''),
     };
   } catch (error) {
+    console.warn(
+      `[service-status] ${url}: ${error instanceof Error ? `${error.name}: ${error.message}` : String(error)}`
+    );
+    let errorKind = errorKindOf(error);
+    if (errorKind === 'other') {
+      const resolves = await hostResolves(new URL(current).hostname, fetchImpl);
+      // The name resolves, so the connection itself failed: in practice a
+      // certificate the Worker won't accept. Unresolvable means DNS.
+      if (resolves === true) errorKind = 'tls';
+      else if (resolves === false) errorKind = 'dns';
+    }
     return {
       kind: 'error',
-      errorKind: errorKindOf(error),
+      errorKind,
       responseMs: Date.now() - started,
       finalUrl: current,
       redirects,

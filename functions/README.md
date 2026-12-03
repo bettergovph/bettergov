@@ -275,8 +275,13 @@ badges on `/services`.
   serve their maintenance page with HTTP 200, so the page title, headings and
   short-page text are read for maintenance notices in English and Filipino.
   A site that blocks automated checks (401/403/429 or a bot-protection
-  challenge) is shown as "can't check automatically", never as down. A site
-  is shown as down only after two failed checks in a row.
+  challenge) is shown as "can't check automatically", never as down. So is a
+  site whose certificate the Worker won't accept: several government sites
+  send an incomplete certificate chain that browsers repair. Workers report
+  that, an expired certificate and a dead hostname with the same opaque
+  "internal error", so the checker asks DNS over HTTPS (`cloudflare-dns.com`)
+  whether the hostname still resolves. A site is shown as down only after two
+  failed checks in a row.
 - **Identity**: requests send `User-Agent: BetterGovPH-StatusBot/1.0
   (+https://bettergov.ph/services/status)`. The checker does not imitate a
   browser or try to get past bot protection.
