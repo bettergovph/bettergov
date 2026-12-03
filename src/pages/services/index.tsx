@@ -2,11 +2,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronDownIcon, MenuIcon, XIcon } from 'lucide-react';
 import { parseAsString, useQueryState, useQueryStates } from 'nuqs';
 import { Helmet } from 'react-helmet-async';
+import { Link } from 'react-router-dom';
 
 import Container from '../../components/v2/ui/Container';
 import Eyebrow from '../../components/v2/ui/Eyebrow';
 import BigSearch from '../../components/v2/ui/BigSearch';
 import Flag from '../../components/v2/ui/Flag';
+import StatusFlag from '../../components/v2/ui/StatusFlag';
 import FilterSection from '../../components/v2/ui/FilterSection';
 import PageMasthead from '../../components/v2/layout/PageMasthead';
 import { cn } from '../../lib/utils';
@@ -14,6 +16,7 @@ import { smoothScrollToElement } from '@/lib/scrollUtils';
 
 import { serviceCategories, services } from '../../data/cms';
 import { SITE_URL } from '../../lib/brand';
+import { useServiceStatus } from '../../lib/serviceStatus';
 
 /**
  * `services` (from src/data/cms.ts) is keyed by category slug, in the same
@@ -50,6 +53,8 @@ export default function ServicesPage() {
   const [searchQuery, setSearchQuery] = useQueryState('search', {
     defaultValue: '',
   });
+  // Live status badges; until (or unless) status loads, cards show none.
+  const { status: serviceStatus } = useServiceStatus();
 
   const [currentPage, setCurrentPage] = useState(1);
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -368,18 +373,26 @@ export default function ServicesPage() {
                     </>
                   ) : null}
                 </div>
-                {(searchQuery || selectedCategorySlug !== 'all') && (
-                  <button
-                    onClick={() => {
-                      handleCategoryChange('all');
-                      setSearchQuery(null);
-                      setCurrentPage(1);
-                    }}
+                <div className='flex items-center gap-5 max-sm:gap-3'>
+                  {(searchQuery || selectedCategorySlug !== 'all') && (
+                    <button
+                      onClick={() => {
+                        handleCategoryChange('all');
+                        setSearchQuery(null);
+                        setCurrentPage(1);
+                      }}
+                      className='font-mono-ed text-[11px] uppercase tracking-[0.1em] text-ed-navy no-underline hover:text-ed-red'
+                    >
+                      Clear filters
+                    </button>
+                  )}
+                  <Link
+                    to='/services/status'
                     className='font-mono-ed text-[11px] uppercase tracking-[0.1em] text-ed-navy no-underline hover:text-ed-red'
                   >
-                    Clear filters
-                  </button>
-                )}
+                    Service status →
+                  </Link>
+                </div>
               </div>
 
               {paginatedServices.length === 0 ? (
@@ -407,6 +420,20 @@ export default function ServicesPage() {
                             <span className='font-mono-ed text-[11px] uppercase tracking-[0.12em] text-ed-ink-3'>
                               {service.subcategory.name}
                             </span>
+                            {serviceStatus?.results[service.url] && (
+                              <span
+                                title={
+                                  serviceStatus.results[service.url].reason
+                                }
+                              >
+                                <span className='sr-only'>Status: </span>
+                                <StatusFlag
+                                  state={
+                                    serviceStatus.results[service.url].state
+                                  }
+                                />
+                              </span>
+                            )}
                           </div>
                           <h3 className='mt-2.5 font-serif-ed text-[22px] font-semibold leading-tight tracking-[-0.005em] text-ed-ink max-md:mt-1.5 max-md:text-[18px]'>
                             {service.service}
