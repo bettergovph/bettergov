@@ -2,7 +2,7 @@
  * Decide whether a government service is up, under maintenance or down from
  * one HTTP check. Government sites often answer a maintenance page with
  * HTTP 200 (ORUS did on 2026-12-03), so the page's own words decide as much
- * as the status code. A site that blocks automated checks is "unverified",
+ * as the status code. A site that blocks automated checks is "unsupported",
  * never "down".
  */
 
@@ -11,7 +11,7 @@ export type ServiceState =
   | 'maintenance'
   | 'degraded'
   | 'down'
-  | 'unverified';
+  | 'unsupported';
 
 export interface PageSignals {
   title: string;
@@ -181,7 +181,7 @@ const ERROR_REASONS: Record<NetworkErrorKind, string> = {
   dns: 'The address could not be found (DNS error)',
   // Several government sites (BIR eFPS, PHIVOLCS) send an incomplete
   // certificate chain: browsers repair it, strict server clients refuse it.
-  // That is not proof the site is down, so it is reported as unverified.
+  // That is not proof the site is down, so it is reported as unsupported.
   tls: 'Our checker could not make a secure connection, often because the site’s security certificate is incomplete. It may still open in your browser',
   timeout: 'The site did not answer within 15 seconds',
   connection: 'The site refused or dropped the connection',
@@ -228,7 +228,7 @@ export function classify(
       observation.errorKind === 'too_many_redirects' ||
       observation.errorKind === 'tls'
     ) {
-      return ok('unverified', ERROR_REASONS[observation.errorKind]);
+      return ok('unsupported', ERROR_REASONS[observation.errorKind]);
     }
     return failure(ERROR_REASONS[observation.errorKind], previousFailures);
   }
@@ -244,15 +244,15 @@ export function classify(
 
   if (isChallengePage(page)) {
     return ok(
-      'unverified',
-      'The site shows a bot-protection page to automated checks, so we can’t tell from here'
+      'unsupported',
+      'The site shows a bot-protection page to automated checks, so status checks aren’t supported for it'
     );
   }
 
   if (BLOCKED_STATUS.has(status)) {
     return ok(
-      'unverified',
-      `The site blocks automated checks (HTTP ${status}), so we can’t tell from here`
+      'unsupported',
+      `The site blocks automated checks (HTTP ${status}), so status checks aren’t supported for it`
     );
   }
 
@@ -268,15 +268,15 @@ export function classify(
 
   if (status === 202 && page.text.trim().length === 0) {
     return ok(
-      'unverified',
-      'The site answered with an empty challenge page (HTTP 202), so we can’t tell from here'
+      'unsupported',
+      'The site answered with an empty challenge page (HTTP 202), so status checks aren’t supported for it'
     );
   }
 
   if (status >= 500) {
     // Cloudflare answers a Worker's failed subrequest with these codes.
     if (status === 525 || status === 526) {
-      return ok('unverified', ERROR_REASONS.tls);
+      return ok('unsupported', ERROR_REASONS.tls);
     }
     const edgeReason: Record<number, string> = {
       522: ERROR_REASONS.timeout,
@@ -298,11 +298,14 @@ export function classify(
   }
 
   if (status >= 400) {
-    return ok('unverified', `Unexpected answer from the site (HTTP ${status})`);
+    return ok(
+      'unsupported',
+      `Unexpected answer from the site (HTTP ${status})`
+    );
   }
 
   if (status >= 300) {
-    return ok('unverified', ERROR_REASONS.too_many_redirects);
+    return ok('unsupported', ERROR_REASONS.too_many_redirects);
   }
 
   if (responseMs > SLOW_MS) {

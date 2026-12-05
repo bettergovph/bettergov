@@ -31,7 +31,7 @@ const SORT_ORDER: Record<DisplayState, number> = {
   down: 0,
   maintenance: 1,
   degraded: 2,
-  unverified: 3,
+  unsupported: 3,
   pending: 4,
   operational: 5,
 };
@@ -41,7 +41,7 @@ const HISTORY_COLORS: Record<ServiceState, string> = {
   maintenance: 'bg-warning-500',
   degraded: 'bg-ed-gold',
   down: 'bg-ed-red',
-  unverified: 'bg-ed-rule-strong',
+  unsupported: 'bg-ed-rule-strong',
 };
 
 const hostOf = (url: string) => {
@@ -402,7 +402,7 @@ const ServiceStatusPage: FC = () => {
                   <p>
                     {t(
                       'serviceStatus.how2',
-                      'A service is marked down only after it fails two checks in a row. Some sites block automated visitors; we show those as “Can’t check”, which says nothing about whether the site works. It may open fine in your browser.'
+                      'A service is marked down only after it fails two checks in a row. Some sites block automated visitors, or use a security certificate our checker can’t verify; we mark those “Unsupported”. That says nothing about whether the site works: it may open fine in your browser.'
                     )}
                   </p>
                   <p>

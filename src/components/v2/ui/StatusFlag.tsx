@@ -24,7 +24,7 @@ const stateClasses: Record<DisplayState, { flag: string; dot: string }> = {
     flag: 'bg-ed-red text-white border-ed-red',
     dot: 'bg-white',
   },
-  unverified: {
+  unsupported: {
     flag: 'bg-transparent text-ed-ink-2 border-ed-rule-strong',
     dot: 'bg-ed-ink-4',
   },

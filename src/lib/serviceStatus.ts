@@ -13,7 +13,7 @@ export type ServiceState =
   | 'maintenance'
   | 'degraded'
   | 'down'
-  | 'unverified';
+  | 'unsupported';
 
 /** Shown in place of a state before a service's first check. */
 export type DisplayState = ServiceState | 'pending';
@@ -23,7 +23,7 @@ export const SERVICE_STATES: ServiceState[] = [
   'maintenance',
   'degraded',
   'down',
-  'unverified',
+  'unsupported',
 ];
 
 /** Short labels for a flag. Text is always shown: colour is never the only cue. */
@@ -32,7 +32,7 @@ export const STATE_LABELS: Record<DisplayState, string> = {
   maintenance: 'Maintenance',
   degraded: 'Having issues',
   down: 'Down',
-  unverified: 'Can’t check',
+  unsupported: 'Unsupported',
   pending: 'Not checked yet',
 };
 
@@ -43,8 +43,8 @@ export const STATE_DESCRIPTIONS: Record<DisplayState, string> = {
     'The site says it is under maintenance or temporarily unavailable.',
   degraded: 'The site was slow or failed once; we are checking it again.',
   down: 'The site failed two checks in a row.',
-  unverified:
-    'The site blocks automated checks, so we can’t tell from here. It may still work in your browser.',
+  unsupported:
+    'Automatic status checks aren’t supported for this site: it blocks automated visitors, or our checker can’t verify its security certificate. It may still work in your browser.',
   pending: 'This service has not been checked yet.',
 };
 

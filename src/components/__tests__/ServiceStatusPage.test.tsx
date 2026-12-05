@@ -74,13 +74,13 @@ const SNAPSHOT: ServiceStatusResponse = {
       history: [{ t: '2026-12-03T07:45:00.000Z', s: 'operational' }],
     },
     'https://passport.gov.ph/': {
-      state: 'unverified',
+      state: 'unsupported',
       reason: 'The site blocks automated checks (HTTP 403)',
       httpStatus: 403,
       responseMs: 210,
       checkedAt: now,
       consecutiveFailures: 0,
-      history: [{ t: '2026-12-03T07:45:00.000Z', s: 'unverified' }],
+      history: [{ t: '2026-12-03T07:45:00.000Z', s: 'unsupported' }],
     },
   },
 };
@@ -137,11 +137,11 @@ describe('<ServiceStatusPage />', () => {
     ).toBeInTheDocument();
   });
 
-  it('filters by status and never shows a blocked check as down', async () => {
+  it('filters by status and shows a blocked check as unsupported, never down', async () => {
     renderPage();
     await screen.findByText(/under maintenance and/);
 
-    fireEvent.click(screen.getByRole('button', { name: /Can’t check/ }));
+    fireEvent.click(screen.getByRole('button', { name: /^Unsupported/ }));
     const items = screen.getAllByRole('listitem');
     expect(items).toHaveLength(1);
     expect(

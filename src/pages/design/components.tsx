@@ -127,8 +127,8 @@ const ComponentsPage: FC = () => {
           <p>
             A flag for the live status of an online government service. Each
             state pairs a dot with a word, so it never relies on colour alone.
-            “Can’t check” means the site blocks automated checks; it is not a
-            failure and must never look like one.
+            “Unsupported” means automatic checks don’t work for that site; it is
+            not a failure and must never look like one.
           </p>
         </Prose>
         <Example caption='Service states'>
@@ -137,7 +137,7 @@ const ComponentsPage: FC = () => {
             <StatusFlag state='maintenance' />
             <StatusFlag state='degraded' />
             <StatusFlag state='down' />
-            <StatusFlag state='unverified' />
+            <StatusFlag state='unsupported' />
             <StatusFlag state='pending' />
           </div>
         </Example>

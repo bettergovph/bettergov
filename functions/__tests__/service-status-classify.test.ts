@@ -98,22 +98,22 @@ describe('classify, real-world pages', () => {
     expect(result.reason).toContain('app is stopped');
   });
 
-  it('reports F5 and reCAPTCHA interstitials served with 200 as unverified', () => {
+  it('reports F5 and reCAPTCHA interstitials served with 200 as unsupported', () => {
     const f5 =
       '<title>Request Rejected</title><body>The requested URL was rejected. Please consult with your administrator.</body>';
     const recaptcha =
       '<title>Checking your browser - reCAPTCHA</title><body>Checking your browser before accessing www.pagibigfund.gov.ph ...</body>';
     for (const page of [f5, recaptcha]) {
       const result = classify(response(page));
-      expect(result.state).toBe('unverified');
+      expect(result.state).toBe('unsupported');
       expect(result.reason).toContain('bot-protection page');
     }
   });
 
   it('never marks a certificate problem as down', () => {
-    expect(classify(networkError('tls'), 5).state).toBe('unverified');
+    expect(classify(networkError('tls'), 5).state).toBe('unsupported');
     expect(classify(response('', { httpStatus: 526 }), 5).state).toBe(
-      'unverified'
+      'unsupported'
     );
   });
 });
@@ -180,7 +180,7 @@ describe('classify', () => {
         classify(
           response('<title>403 Forbidden</title>', { httpStatus: status })
         ).state
-      ).toBe('unverified');
+      ).toBe('unsupported');
     }
   });
 
@@ -193,12 +193,12 @@ describe('classify', () => {
         }
       )
     );
-    expect(result.state).toBe('unverified');
+    expect(result.state).toBe('unsupported');
   });
 
-  it('treats an empty 202 (AWS WAF challenge) as unverified', () => {
+  it('treats an empty 202 (AWS WAF challenge) as unsupported', () => {
     expect(classify(response('', { httpStatus: 202 })).state).toBe(
-      'unverified'
+      'unsupported'
     );
   });
 

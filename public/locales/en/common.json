@@ -162,14 +162,14 @@
     "notChecked": "Not checked yet",
     "howLabel": "How we check",
     "how1": "A BetterGov.ph checker visits each service’s link on a schedule. Many government sites show a maintenance page while still answering normally, so we also read the page’s title and headings for notices such as “Under maintenance” or “Pansamantalang hindi available”.",
-    "how2": "A service is marked down only after it fails two checks in a row. Some sites block automated visitors; we show those as “Can’t check”, which says nothing about whether the site works. It may open fine in your browser.",
+    "how2": "A service is marked down only after it fails two checks in a row. Some sites block automated visitors, or use a security certificate our checker can’t verify; we mark those “Unsupported”. That says nothing about whether the site works: it may open fine in your browser.",
     "how3": "This page is unofficial and may lag behind the real status by up to an hour. For announcements, check the agency’s own website or social media.",
     "state": {
       "operational": "Live",
       "maintenance": "Maintenance",
       "degraded": "Having issues",
       "down": "Down",
-      "unverified": "Can’t check",
+      "unsupported": "Unsupported",
       "pending": "Not checked yet"
     },
     "meaning": {
@@ -177,7 +177,7 @@
       "maintenance": "The site says it is under maintenance or temporarily unavailable.",
       "degraded": "The site was slow or failed once; we are checking it again.",
       "down": "The site failed two checks in a row.",
-      "unverified": "The site blocks automated checks, so we can’t tell from here. It may still work in your browser.",
+      "unsupported": "Automatic status checks aren’t supported for this site: it blocks automated visitors, or our checker can’t verify its security certificate. It may still work in your browser.",
       "pending": "This service has not been checked yet."
     }
   }
