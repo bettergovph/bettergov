@@ -481,7 +481,7 @@
   },
   {
     "service": "Search Patent Availability",
-    "url": "https://wipopublish.ipophil.gov.ph/wopublish-search/public/patents;jsessionid=A4DB67491BEFF3493413760A58E30115?0",
+    "url": "https://wipopublish.ipophil.gov.ph/wopublish-search/public/patents",
     "id": "53613cc0-81d6-4a86-90d8-764ee5d77c75",
     "slug": "search-patent-availability",
     "published": true,
