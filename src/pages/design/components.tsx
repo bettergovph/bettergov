@@ -6,6 +6,7 @@ import Button from '../../components/v2/ui/Button';
 import Card from '../../components/v2/ui/Card';
 import Eyebrow from '../../components/v2/ui/Eyebrow';
 import Flag from '../../components/v2/ui/Flag';
+import StatusFlag from '../../components/v2/ui/StatusFlag';
 import BigSearch from '../../components/v2/ui/BigSearch';
 import ArrowLink from '../../components/v2/ui/ArrowLink';
 import OfficialsTable from '../../components/v2/directory/OfficialsTable';
@@ -115,6 +116,38 @@ const ComponentsPage: FC = () => {
             'Page mastheads — hero titles stand alone, without an eyebrow.',
             'Decorating — if the label repeats the heading below it, delete it.',
             'The red variants for anything that is not genuinely urgent.',
+          ]}
+        />
+      </DocSection>
+
+      {/* ------------------------------------------------ StatusFlag */}
+      <DocSection id='status-flag'>
+        <SectionHeader label='Status flag' meta='components/v2/ui/StatusFlag' />
+        <Prose>
+          <p>
+            A flag for the live status of an online government service. Each
+            state pairs a dot with a word, so it never relies on colour alone.
+            “Unsupported” means automatic checks don’t work for that site; it is
+            not a failure and must never look like one.
+          </p>
+        </Prose>
+        <Example caption='Service states'>
+          <div className='flex flex-wrap gap-3'>
+            <StatusFlag state='operational' />
+            <StatusFlag state='maintenance' />
+            <StatusFlag state='degraded' />
+            <StatusFlag state='down' />
+            <StatusFlag state='unsupported' />
+            <StatusFlag state='pending' />
+          </div>
+        </Example>
+        <WhenToUse
+          use={[
+            'Showing whether an online service is live, under maintenance or down.',
+          ]}
+          avoid={[
+            'Categories or document types: use Flag.',
+            'Statuses the checker did not measure.',
           ]}
         />
       </DocSection>
