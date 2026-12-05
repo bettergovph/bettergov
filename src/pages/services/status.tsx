@@ -1,8 +1,8 @@
-import { ChangeEvent, FC, useMemo, useState } from 'react';
+import { FC, useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { formatDistanceToNowStrict } from 'date-fns';
-import { ExternalLinkIcon, SearchIcon, XIcon } from 'lucide-react';
+import { ExternalLinkIcon } from 'lucide-react';
 
 import Container from '../../components/v2/ui/Container';
 import Flag from '../../components/v2/ui/Flag';
@@ -11,6 +11,7 @@ import SectionHeader from '../../components/v2/ui/SectionHeader';
 import StatusFlag from '../../components/v2/ui/StatusFlag';
 import PageMasthead from '../../components/v2/layout/PageMasthead';
 import { services } from '../../data/cms';
+import { TRACKED_SERVICE_SLUGS } from '../../data/trackedServices';
 import { SITE_URL } from '../../lib/brand';
 import { cn } from '../../lib/utils';
 import {
@@ -55,7 +56,7 @@ const hostOf = (url: string) => {
 const ago = (iso: string) =>
   formatDistanceToNowStrict(new Date(iso), { addSuffix: true });
 
-/** One service URL, with every service that links to it. */
+/** One tracked service. */
 interface Row {
   url: string;
   name: string;
@@ -95,13 +96,19 @@ const HistoryStrip: FC<{ history: ServiceStatusResult['history'] }> = ({
 const ServiceStatusPage: FC = () => {
   const { t } = useTranslation('common');
   const { status, error, loading } = useServiceStatus();
-  const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<DisplayState | ''>('');
 
   const rows = useMemo<Row[]>(() => {
+    const bySlug = new Map(
+      Object.values(services)
+        .flat()
+        .filter(service => service.published !== false)
+        .map(service => [service.slug, service])
+    );
     const byUrl = new Map<string, Row>();
-    for (const service of Object.values(services).flat()) {
-      if (service.published === false || byUrl.has(service.url)) continue;
+    for (const slug of TRACKED_SERVICE_SLUGS) {
+      const service = bySlug.get(slug);
+      if (!service || byUrl.has(service.url)) continue;
       byUrl.set(service.url, {
         url: service.url,
         name: service.service,
@@ -111,10 +118,9 @@ const ServiceStatusPage: FC = () => {
         result: status?.results[service.url],
       });
     }
+    // Stable sort: within a state, the tracked list's order is kept.
     return [...byUrl.values()].sort(
-      (a, b) =>
-        SORT_ORDER[a.state] - SORT_ORDER[b.state] ||
-        a.name.localeCompare(b.name)
+      (a, b) => SORT_ORDER[a.state] - SORT_ORDER[b.state]
     );
   }, [status]);
 
@@ -127,23 +133,16 @@ const ServiceStatusPage: FC = () => {
     return map;
   }, [rows]);
 
-  const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return rows.filter(
-      row =>
-        (!filter || row.state === filter) &&
-        (!q ||
-          [row.name, row.agency, row.category, row.url].some(value =>
-            value?.toLowerCase().includes(q)
-          ))
-    );
-  }, [rows, search, filter]);
+  const filtered = useMemo(
+    () => rows.filter(row => !filter || row.state === filter),
+    [rows, filter]
+  );
 
   const problems = counts.down + counts.maintenance + counts.degraded;
   const title = t('serviceStatus.title', 'Service status');
   const lede = t(
     'serviceStatus.lede',
-    'Is the online government service you need working right now? We check every service listed on BetterGov.ph on a schedule and show whether it is live, under maintenance or down.'
+    'Is a commonly used government service working right now? We check the most-used online government services every few minutes and show whether each is live, under maintenance or down.'
   );
 
   return (
@@ -159,7 +158,7 @@ const ServiceStatusPage: FC = () => {
           <p className='mt-5 font-mono-ed text-[11px] uppercase tracking-[0.12em] text-white/80'>
             {t('serviceStatus.lastChecked', 'Last checked')}{' '}
             {ago(status.updatedAt)} ·{' '}
-            {t('serviceStatus.cadence', 'each service about every {{n}} min', {
+            {t('serviceStatus.cadence', 'each service every {{n}} min', {
               n: status.checkEveryMinutes,
             })}
           </p>
@@ -261,43 +260,7 @@ const ServiceStatusPage: FC = () => {
             </aside>
 
             <div>
-              <div className='mb-6 flex items-center justify-between gap-4 max-sm:flex-col max-sm:items-start'>
-                <div className='relative max-w-md flex-1 max-sm:w-full'>
-                  <SearchIcon
-                    size={14}
-                    aria-hidden='true'
-                    className='absolute left-3 top-1/2 -translate-y-1/2 text-ed-ink-3'
-                  />
-                  <input
-                    type='search'
-                    aria-label={t(
-                      'serviceStatus.searchLabel',
-                      'Search services or agencies'
-                    )}
-                    placeholder={t(
-                      'serviceStatus.searchPlaceholder',
-                      'Search services or agencies…'
-                    )}
-                    value={search}
-                    onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                      setSearch(e.target.value)
-                    }
-                    className='w-full border border-ed-rule bg-white py-2.5 pl-8 pr-8 font-sans-ed text-sm text-ed-ink placeholder:text-ed-ink-4 focus:border-ed-ink focus:outline-none'
-                  />
-                  {search && (
-                    <button
-                      type='button'
-                      aria-label={t(
-                        'serviceStatus.clearSearch',
-                        'Clear search'
-                      )}
-                      onClick={() => setSearch('')}
-                      className='absolute right-3 top-1/2 -translate-y-1/2 text-ed-ink-3 hover:text-ed-ink'
-                    >
-                      <XIcon size={13} />
-                    </button>
-                  )}
-                </div>
+              <div className='mb-6 flex items-center justify-end gap-4'>
                 <div className='font-mono-ed text-[11px] uppercase tracking-[0.12em] text-ed-ink-3'>
                   {loading
                     ? t('serviceStatus.loading', 'Loading status…')
@@ -315,10 +278,7 @@ const ServiceStatusPage: FC = () => {
                   </p>
                   <button
                     type='button'
-                    onClick={() => {
-                      setSearch('');
-                      setFilter('');
-                    }}
+                    onClick={() => setFilter('')}
                     className='mt-3 text-[13px] font-medium text-ed-navy hover:underline'
                   >
                     {t('serviceStatus.clearFilters', 'Clear filters')}
@@ -395,6 +355,12 @@ const ServiceStatusPage: FC = () => {
                 <div className='max-w-[68ch] space-y-3 text-[15px] leading-relaxed text-ed-ink-2'>
                   <p>
                     {t(
+                      'serviceStatus.scope',
+                      'We track the online services people use most, such as passport appointments, NBI clearance, PSA certificates, BIR, LTO, SSS, PhilHealth and Pag-IBIG, rather than every service in the directory.'
+                    )}
+                  </p>
+                  <p>
+                    {t(
                       'serviceStatus.how1',
                       'A BetterGov.ph checker visits each service’s link on a schedule. Many government sites show a maintenance page while still answering normally, so we also read the page’s title and headings for notices such as “Under maintenance” or “Pansamantalang hindi available”.'
                     )}
@@ -408,7 +374,7 @@ const ServiceStatusPage: FC = () => {
                   <p>
                     {t(
                       'serviceStatus.how3',
-                      'This page is unofficial and may lag behind the real status by up to an hour. For announcements, check the agency’s own website or social media.'
+                      'This page is unofficial and may lag behind the real status by a few minutes. For announcements, check the agency’s own website or social media.'
                     )}
                   </p>
                 </div>

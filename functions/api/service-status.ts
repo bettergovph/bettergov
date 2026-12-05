@@ -325,9 +325,10 @@ export async function onRequest(context: {
     return Response.json(
       {
         updatedAt: snapshot.updatedAt,
-        checkEveryMinutes: Math.ceil(
-          (serviceStatusTargets().length / BATCH_SIZE) * 5
-        ),
+        // One batch per 5-minute cron run.
+        checkEveryMinutes:
+          Math.max(1, Math.ceil(serviceStatusTargets().length / BATCH_SIZE)) *
+          5,
         results: snapshot.results,
       },
       { headers: { 'Cache-Control': 'public, max-age=120' } }

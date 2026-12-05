@@ -262,12 +262,18 @@ Fetches currency exchange rates directly from Bangko Sentral ng Pilipinas (BSP) 
 
 ### Service status (`api/service-status.ts`)
 
-Checks whether each online government service in `src/data/services/*.json`
-is live, under maintenance or down, for the `/services/status` page and the
-badges on `/services`.
+Checks whether the most-used online government services are live, under
+maintenance or down, for the `/services/status` page and the badges on
+`/services`.
 
-- **Schedule**: the `*/5 * * * *` cron checks the next 25 URLs, so each service
-  is checked about every 45 minutes. The hourly cron still runs weather and forex.
+- **What is tracked**: the slugs in `src/data/trackedServices.ts` (passport
+  appointment, NBI clearance, PSA, BIR, LTO, DTI, SSS, PhilHealth, Pag-IBIG,
+  eGovPH), looked up in `src/data/services/*.json`. Keep the list
+  short and check each new URL by hand first; a test fails if a slug stops
+  matching a published service.
+- **Schedule**: the `*/5 * * * *` cron checks up to 25 URLs per run, so every
+  tracked service is checked every 5 minutes. The hourly cron still runs
+  weather and forex.
 - **KV Store**: `STATUS_KV`, one `service-status:v1` snapshot with the last 24
   results per URL.
 - **Endpoint**: `GET /api/service-status`

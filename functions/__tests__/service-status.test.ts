@@ -17,6 +17,7 @@ import {
   SERVICE_FILES,
   serviceStatusTargets,
 } from '../lib/service-status/targets';
+import { TRACKED_SERVICE_SLUGS } from '../../src/data/trackedServices';
 
 const html = (title: string) =>
   new Response(
@@ -51,22 +52,40 @@ describe('service status targets', () => {
     expect(Object.keys(SERVICE_FILES).sort()).toEqual(files);
   });
 
-  it('lists each published http(s) URL once', () => {
+  it('lists the tracked services’ URLs once each, in list order', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     expect(
-      serviceStatusTargets({
-        a: [
-          { url: 'https://orus.bir.gov.ph/' },
-          { url: 'https://orus.bir.gov.ph/' },
-          { url: 'https://hidden.gov.ph/', published: false },
-          { url: 'mailto:help@gov.ph' },
-        ],
-        b: [{ url: 'https://egov.gov.ph/' }],
-      })
-    ).toEqual(['https://egov.gov.ph/', 'https://orus.bir.gov.ph/']);
+      serviceStatusTargets(
+        {
+          a: [
+            { slug: 'orus', url: 'https://orus.bir.gov.ph/' },
+            { slug: 'orus-update', url: 'https://orus.bir.gov.ph/' },
+            { slug: 'hidden', url: 'https://hidden.gov.ph/', published: false },
+            { slug: 'email', url: 'mailto:help@gov.ph' },
+            { slug: 'untracked', url: 'https://other.gov.ph/' },
+          ],
+          b: [{ slug: 'egov', url: 'https://e.gov.ph/' }],
+        },
+        ['egov', 'orus', 'orus-update', 'hidden', 'email', 'missing']
+      )
+    ).toEqual(['https://e.gov.ph/', 'https://orus.bir.gov.ph/']);
+    expect(warn).toHaveBeenCalledTimes(3);
   });
 
-  it('covers the real service list', () => {
-    expect(serviceStatusTargets().length).toBeGreaterThan(200);
+  it('finds a published service with a web address for every tracked slug', () => {
+    const published = new Map(
+      Object.values(SERVICE_FILES)
+        .flat()
+        .filter(record => record.published !== false)
+        .map(record => [record.slug, record.url])
+    );
+    expect(new Set(TRACKED_SERVICE_SLUGS).size).toBe(
+      TRACKED_SERVICE_SLUGS.length
+    );
+    for (const slug of TRACKED_SERVICE_SLUGS) {
+      expect(published.get(slug), slug).toMatch(/^https?:\/\//);
+    }
+    expect(serviceStatusTargets()).toHaveLength(TRACKED_SERVICE_SLUGS.length);
   });
 });
 
@@ -314,7 +333,7 @@ describe('/api/service-status and the status cron', () => {
       results: { 'https://orus.bir.gov.ph/': { state: 'maintenance' } },
     });
     expect(body).not.toHaveProperty('cursor');
-    expect(body.checkEveryMinutes).toBeGreaterThan(0);
+    expect(body.checkEveryMinutes).toBe(5);
   });
 
   it('answers before the first check has run', async () => {

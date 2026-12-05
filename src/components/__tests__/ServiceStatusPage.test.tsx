@@ -41,10 +41,21 @@ vi.mock('../../data/cms', () => {
         record('Register on ORUS', 'https://orus.bir.gov.ph/', 'BIR'),
         record('eGov PH', 'https://egov.gov.ph/'),
         record('Brand-new service', 'https://new.gov.ph/'),
+        record('Untracked service', 'https://untracked.gov.ph/'),
       ],
     },
   };
 });
+
+// The mocked records use their names as slugs.
+vi.mock('../../data/trackedServices', () => ({
+  TRACKED_SERVICE_SLUGS: [
+    'Apply for a Passport',
+    'Register on ORUS',
+    'eGov PH',
+    'Brand-new service',
+  ],
+}));
 
 const now = new Date().toISOString();
 const SNAPSHOT: ServiceStatusResponse = {
@@ -122,6 +133,13 @@ describe('service status client', () => {
 });
 
 describe('<ServiceStatusPage />', () => {
+  it('lists only the tracked services', async () => {
+    renderPage();
+    await screen.findByText(/under maintenance and/);
+    expect(screen.getAllByRole('listitem')).toHaveLength(4);
+    expect(screen.queryByText('Untracked service')).not.toBeInTheDocument();
+  });
+
   it('lists problems first and explains why', async () => {
     renderPage();
     expect(
