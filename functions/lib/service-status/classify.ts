@@ -57,8 +57,13 @@ export interface Classification {
 
 /** A 2xx answer slower than this is reported as slow. */
 export const SLOW_MS = 8_000;
-/** Visible text shorter than this is a "short page": body text may decide. */
-export const SHORT_PAGE_CHARS = 4_000;
+/**
+ * Visible text shorter than this is a "short page": body text may decide.
+ * Real maintenance pages are tiny (ORUS ~200 characters, eFOI ~570). DBP's
+ * ordinary pages (~3,000+) carry a ticker of old advisories such as
+ * "System Maintenance (November 20)", which must not count.
+ */
+export const SHORT_PAGE_CHARS = 1_500;
 /** Failures in a row before a service is shown as down. */
 export const FAILURES_BEFORE_DOWN = 2;
 
@@ -66,7 +71,7 @@ const MAINTENANCE_PHRASES: RegExp[] = [
   /\bunder\s+(?:scheduled\s+|system\s+|site\s+|emergency\s+|routine\s+)?maintenance\b/i,
   /\bundergoing\s+(?:an?\s+)?(?:scheduled\s+|system\s+|routine\s+|emergency\s+|planned\s+)?(?:maintenance|upgrade|optimi[sz]ation)\b/i,
   /\b(?:down|offline|closed)\s+for\s+(?:scheduled\s+|system\s+|planned\s+)?maintenance\b/i,
-  /\b(?:scheduled|planned|system|emergency)\s+maintenance\b/i,
+  /\b(?:scheduled|planned|system|emergency|temporary)\s+maintenance\b/i,
   /\bmaintenance\s+(?:mode|in\s+progress|is\s+ongoing|ongoing|notice|advisory|window)\b/i,
   /\btemporarily\s+(?:unavailable|down|offline|inaccessible|suspended)\b/i,
   /\bsystem\s+(?:upgrade|optimi[sz]ation)\b/i,
@@ -256,6 +261,15 @@ export function classify(
     );
   }
 
+  // Before the page text: a missing page's template still carries the site's
+  // advisories (DBP's 404 page lists an old "System Maintenance" notice).
+  if (status === 404 || status === 410) {
+    return failure(
+      `The page was not found (HTTP ${status}); the link may have moved`,
+      previousFailures
+    );
+  }
+
   const notice = findMaintenanceNotice(page);
   if (notice) return ok('maintenance', notice);
 
@@ -286,13 +300,6 @@ export function classify(
     };
     return failure(
       edgeReason[status] ?? `The site returned a server error (HTTP ${status})`,
-      previousFailures
-    );
-  }
-
-  if (status === 404 || status === 410) {
-    return failure(
-      `The page was not found (HTTP ${status}); the link may have moved`,
       previousFailures
     );
   }

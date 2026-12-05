@@ -110,6 +110,36 @@ describe('classify, real-world pages', () => {
     }
   });
 
+  // dbp.ph pages carry a ticker of past advisories, about 3,000 characters
+  // of text in all; checked against a browser visit on 2026-12-05.
+  const dbpTicker = (title: string) =>
+    `<html><head><title>${title}</title></head><body>
+    <h1>${title}</h1>
+    <p>ADVISORIES 15 days ago — Client Advisory – System Maintenance (November 20, 2026). Read here.</p>
+    <p>${'Loans and deposit products for development projects. '.repeat(55)}</p>
+    </body></html>`;
+
+  it('ignores an old maintenance advisory in a mid-length page’s ticker', () => {
+    const result = classify(response(dbpTicker('DBP Digital Banking Portal')));
+    expect(result.state).toBe('operational');
+  });
+
+  it('reports a 404 as a broken link even if its template mentions maintenance', () => {
+    const result = classify(
+      response(dbpTicker('Page not found'), { httpStatus: 404 }),
+      1
+    );
+    expect(result.state).toBe('down');
+    expect(result.reason).toContain('HTTP 404');
+  });
+
+  it('reads the eFOI 503 maintenance page by its heading', () => {
+    const efoi =
+      '<title>Maintenance · eFOI</title><body><h1>Temporary Maintenance</h1><p>The eFOI Portal is temporarily unavailable.</p></body>';
+    const result = classify(response(efoi, { httpStatus: 503 }));
+    expect(result.state).toBe('maintenance');
+  });
+
   it('never marks a certificate problem as down', () => {
     expect(classify(networkError('tls'), 5).state).toBe('unsupported');
     expect(classify(response('', { httpStatus: 526 }), 5).state).toBe(
