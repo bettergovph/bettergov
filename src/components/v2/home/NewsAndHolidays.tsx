@@ -220,14 +220,14 @@ const NewsAndHolidays: FC = () => {
                       <div className='font-serif-ed text-xl tracking-[-0.01em] text-white max-md:text-base'>
                         {holidayParts(h).short}
                       </div>
-                      <div className='font-mono-ed text-[10px] uppercase tracking-[0.14em] text-white/60'>
+                      <div className='font-mono-ed text-[10px] uppercase tracking-[0.14em] text-white/80'>
                         {holidayParts(h).weekday.slice(0, 3)}
                       </div>
                     </div>
                     <div className='font-serif-ed text-[15px] text-white max-md:text-[14px]'>
                       {h.name}
                     </div>
-                    <div className='font-mono-ed text-[10px] uppercase tracking-[0.14em] text-white/65'>
+                    <div className='font-mono-ed text-[10px] uppercase tracking-[0.14em] text-white/80'>
                       {HOLIDAY_TYPE_LABEL[h.type]}
                     </div>
                   </div>
