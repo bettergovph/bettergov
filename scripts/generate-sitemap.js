@@ -47,6 +47,7 @@ const judicialPath = path.join(
   __dirname,
   '../src/data/directory/judicial.json'
 );
+const lguDirectoryPath = path.join(__dirname, '../src/data/directory/lgu');
 
 // Static navigation data (same as in generate-llms-txt.js to maintain consistency)
 const mainNavigation = [
@@ -128,6 +129,19 @@ function loadData() {
     const executive = JSON.parse(fs.readFileSync(executivePath, 'utf8'));
     const judicial = JSON.parse(fs.readFileSync(judicialPath, 'utf8'));
 
+    // The LGU router resolves a region by its data filename first (pathToSlug
+    // in src/lib/lgu.ts), so the filename is the canonical slug.
+    const lguRegions = fs
+      .readdirSync(lguDirectoryPath)
+      .filter(file => file.endsWith('.json'))
+      .sort()
+      .map(file => ({
+        ...JSON.parse(
+          fs.readFileSync(path.join(lguDirectoryPath, file), 'utf8')
+        ),
+        slug: file.replace(/\.json$/, ''),
+      }));
+
     // Populate services children from categories
     const servicesNav = mainNavigation.find(nav => nav.label === 'Services');
     if (servicesNav) {
@@ -148,6 +162,7 @@ function loadData() {
       diplomatic,
       executive,
       judicial,
+      lguRegions,
     };
   } catch (error) {
     console.error('Error loading data:', error);
@@ -313,6 +328,19 @@ function generateGovernmentUrls(siteUrl, governmentData) {
 
   diplomaticPages.forEach(page => urls.add(page));
 
+  // Regional LGU pages, one per file in src/data/directory/lgu/
+  if (governmentData.lguRegions && Array.isArray(governmentData.lguRegions)) {
+    governmentData.lguRegions.forEach(region => {
+      if (region.slug) {
+        urls.add({
+          url: `${siteUrl}/government/local/${encodeURIComponent(region.slug)}`,
+          priority: '0.7',
+          changefreq: 'monthly',
+        });
+      }
+    });
+  }
+
   return Array.from(urls);
 }
 
@@ -477,6 +505,7 @@ function main() {
       diplomatic,
       executive,
       judicial,
+      lguRegions,
     } = loadData();
 
     // Prepare government data object
@@ -487,6 +516,7 @@ function main() {
       diplomatic,
       executive,
       judicial,
+      lguRegions,
     };
 
     // Generate URLs
