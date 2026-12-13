@@ -131,10 +131,12 @@ function loadData() {
     // Populate services children from categories
     const servicesNav = mainNavigation.find(nav => nav.label === 'Services');
     if (servicesNav) {
-      servicesNav.children = serviceCategories.categories.map(category => ({
-        label: category.category,
-        href: `/services?category=${category.slug}`,
-      }));
+      servicesNav.children = serviceCategories.categories
+        .filter(category => category.slug !== 'uncategorized')
+        .map(category => ({
+          label: category.category,
+          href: `/services?category=${category.slug}`,
+        }));
     }
 
     return {
@@ -322,29 +324,10 @@ function generateSiteUrls(mainNavigation, governmentData) {
   // Add main pages with priorities and change frequencies
   const mainPages = [
     { url: `${siteUrl}/`, priority: '1.0', changefreq: 'daily' },
-    { url: `${siteUrl}/about`, priority: '0.8', changefreq: 'monthly' },
-    { url: `${siteUrl}/search`, priority: '0.9', changefreq: 'weekly' },
     { url: `${siteUrl}/services`, priority: '0.9', changefreq: 'weekly' },
-    { url: `${siteUrl}/sitemap`, priority: '0.5', changefreq: 'monthly' },
   ];
 
   mainPages.forEach(page => urls.add(page));
-
-  // Add design system pages
-  const designPages = [
-    '/design',
-    '/design/overview',
-    '/design/styles',
-    '/design/components',
-    '/design/patterns',
-    '/design/accessibility',
-  ].map(path => ({
-    url: `${siteUrl}${path}`,
-    priority: '0.5',
-    changefreq: 'monthly',
-  }));
-
-  designPages.forEach(page => urls.add(page));
 
   // Add data pages
   const dataPages = [
@@ -447,7 +430,14 @@ function generateSiteUrls(mainNavigation, governmentData) {
   const governmentUrls = generateGovernmentUrls(siteUrl, governmentData);
   governmentUrls.forEach(urlObj => urls.add(urlObj));
 
-  return Array.from(urls);
+  // Several navigation sources contribute the same URL; keep the first
+  // definition so every <loc> appears once.
+  const uniqueUrls = new Map();
+  urls.forEach(urlObj => {
+    if (!uniqueUrls.has(urlObj.url)) uniqueUrls.set(urlObj.url, urlObj);
+  });
+
+  return Array.from(uniqueUrls.values());
 }
 
 // Function to generate XML sitemap content
