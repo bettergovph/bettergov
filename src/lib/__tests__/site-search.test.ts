@@ -216,6 +216,24 @@ describe('withSitePages', () => {
     expect(filtered.hits).toEqual([]);
   });
 
+  it.each(['', 'Pasay'])(
+    'keeps a directory hit only the index lists for "%s"',
+    async query => {
+      const index = fakeIndex([
+        {
+          objectID: 'senate',
+          type: 'directory_item',
+          slug: 'senate',
+          address: 'Pasay City',
+        },
+      ]);
+      const client = withSitePages(index.client, () => sitePages);
+      const { hits } = await run(client, { query });
+      expect(ids(hits)).toEqual(['senate']);
+      expect(hits[0].siteUrl).toBe('/government/legislative/senate');
+    }
+  );
+
   it('drops an index directory entry the site already lists', async () => {
     const index = fakeIndex([
       { objectID: 'senate', type: 'directory_item', slug: 'senate' },
