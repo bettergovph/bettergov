@@ -7,16 +7,15 @@
 
 import fs from 'fs';
 import path from 'path';
+import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const guides = JSON.parse(
-  fs.readFileSync(
-    path.join(__dirname, '../src/data/guides/manifest.json'),
-    'utf8'
-  )
-);
+const projectRoot = path.join(__dirname, '..');
+const siteOrigin = 'https://bettergov.ph';
+const guidesPath = path.join(__dirname, '../src/data/guides/manifest.json');
+const guides = JSON.parse(fs.readFileSync(guidesPath, 'utf8'));
 
 // Import data from the project
 const serviceCategoriesPath = path.join(
@@ -48,6 +47,18 @@ const judicialPath = path.join(
   '../src/data/directory/judicial.json'
 );
 const lguDirectoryPath = path.join(__dirname, '../src/data/directory/lgu');
+const visaTypesPath = path.join(
+  __dirname,
+  '../src/data/visa/philippines_visa_types.json'
+);
+const floodControlPath = path.join(
+  __dirname,
+  '../src/data/flood_control/flood_control.json'
+);
+const contractorsPath = path.join(
+  __dirname,
+  '../src/data/flood_control/lookups/Contractor_with_counts.json'
+);
 
 // Static navigation data (same as in generate-llms-txt.js to maintain consistency)
 const mainNavigation = [
@@ -468,18 +479,240 @@ function generateSiteUrls(mainNavigation, governmentData) {
   return Array.from(uniqueUrls.values());
 }
 
+// Backing files for static routes. Dynamic detail routes are resolved below.
+const staticSources = {
+  '/': 'src/pages/Home.tsx',
+  '/about': 'src/App.tsx',
+  '/data/forex': 'src/pages/data/forex.tsx',
+  '/data/weather': 'src/pages/data/weather.tsx',
+  '/design': 'src/pages/design/guide.tsx',
+  '/design/overview': 'src/pages/design/index.tsx',
+  '/design/styles': 'src/pages/design/styles.tsx',
+  '/design/components': 'src/pages/design/components.tsx',
+  '/design/patterns': 'src/pages/design/patterns.tsx',
+  '/design/accessibility': 'src/pages/design/accessibility.tsx',
+  '/flood-control-projects': floodControlPath,
+  '/flood-control-projects/table': floodControlPath,
+  '/flood-control-projects/map': floodControlPath,
+  '/flood-control-projects/contractors': contractorsPath,
+  '/government': 'src/pages/government/index.tsx',
+  '/government/constitutional': constitutionalPath,
+  '/government/constitutional/goccs': constitutionalPath,
+  '/government/constitutional/sucs': constitutionalPath,
+  '/government/departments': departmentsPath,
+  '/government/diplomatic': diplomaticPath,
+  '/government/diplomatic/consulates': diplomaticPath,
+  '/government/diplomatic/missions': diplomaticPath,
+  '/government/diplomatic/organizations': diplomaticPath,
+  '/government/executive': executivePath,
+  '/government/executive/office-of-the-president':
+    'src/pages/government/executive/office-of-the-president.tsx',
+  '/government/executive/office-of-the-vice-president':
+    'src/pages/government/executive/office-of-the-vice-president.tsx',
+  '/government/executive/other-executive-offices':
+    'src/pages/government/executive/other-executive-offices.tsx',
+  '/government/executive/president':
+    'src/pages/government/executive/president.tsx',
+  '/government/executive/presidential-communications-office':
+    'src/pages/government/executive/presidential-communications-office.tsx',
+  '/government/executive/vice-president':
+    'src/pages/government/executive/vice-president.tsx',
+  '/government/judicial': judicialPath,
+  '/government/legislative': legislativePath,
+  '/government/legislative/house-members':
+    'src/data/directory/house_members.json',
+  '/government/legislative/party-list-members':
+    'src/data/directory/party_list_representatives.json',
+  '/government/legislative/senate-committees': legislativePath,
+  '/government/local': 'src/pages/government/local/index.tsx',
+  '/government/overview': 'src/pages/government/overview/index.tsx',
+  '/government/salary-grade': 'src/pages/government/salary-grade/index.tsx',
+  '/guides': guidesPath,
+  '/news': 'src/pages/news/index.tsx',
+  '/philippines': 'src/pages/philippines/about/index.tsx',
+  '/philippines/about': 'src/pages/philippines/about/index.tsx',
+  '/philippines/history': 'src/pages/philippines/history/index.tsx',
+  '/philippines/holidays': 'src/data/holidays.ts',
+  '/philippines/hotlines': 'src/data/philippines_hotlines.json',
+  '/philippines/map': 'src/pages/philippines/map/index.tsx',
+  '/philippines/regions': 'src/data/regions.json',
+  '/search': 'src/pages/Search.tsx',
+  '/services': serviceCategoriesPath,
+  '/sitemap': 'src/pages/sitemap/index.tsx',
+  '/travel': 'src/pages/travel/visa/index.tsx',
+  '/travel/visa': 'src/data/visa/philippines_visa_policy.json',
+  '/travel/visa-types': visaTypesPath,
+};
+
+const detailSources = [
+  { prefix: '/government/departments/', file: departmentsPath },
+  { prefix: '/government/constitutional/', file: constitutionalPath },
+  { prefix: '/government/judicial/', file: judicialPath },
+  { prefix: '/government/legislative/', file: legislativePath },
+];
+
+const dateFieldNames = [
+  'lastmod',
+  'last_modified',
+  'lastUpdated',
+  'updatedAt',
+  'updated_at',
+  'reviewedAt',
+  'as_of',
+  'checked',
+];
+
+const jsonCache = new Map();
+const gitDateCache = new Map();
+
+function readJsonCached(file) {
+  if (!jsonCache.has(file)) {
+    jsonCache.set(file, JSON.parse(fs.readFileSync(file, 'utf8')));
+  }
+  return jsonCache.get(file);
+}
+
+function normalizeDate(value) {
+  if (typeof value !== 'string') return null;
+  const match = value.match(/^\d{4}-\d{2}-\d{2}/);
+  return match ? match[0] : null;
+}
+
+// Find the first update date carried by a data record, including nested
+// source blocks such as departments' `officials_source.as_of`.
+function findDateField(value, depth = 0) {
+  if (!value || typeof value !== 'object' || depth > 4) return null;
+  if (Array.isArray(value)) {
+    for (const item of value) {
+      const date = findDateField(item, depth + 1);
+      if (date) return date;
+    }
+    return null;
+  }
+  for (const key of dateFieldNames) {
+    const date = normalizeDate(value[key]);
+    if (date) return date;
+  }
+  for (const child of Object.values(value)) {
+    if (child && typeof child === 'object') {
+      const date = findDateField(child, depth + 1);
+      if (date) return date;
+    }
+  }
+  return null;
+}
+
+function resolveBackingSource(url) {
+  const pathname = url.split('?')[0];
+  const relativePath = pathname.replace(siteOrigin, '') || '/';
+
+  const staticSource = staticSources[relativePath];
+  if (staticSource) {
+    return {
+      file: path.isAbsolute(staticSource)
+        ? staticSource
+        : path.join(projectRoot, staticSource),
+    };
+  }
+
+  if (relativePath.startsWith('/guides/')) {
+    const id = decodeURIComponent(relativePath.slice('/guides/'.length));
+    const guide = guides.find(item => item.id === id);
+    return { file: guidesPath, date: guide && findDateField(guide) };
+  }
+
+  if (relativePath.startsWith('/government/local/')) {
+    const slug = decodeURIComponent(
+      relativePath.slice('/government/local/'.length)
+    );
+    const file = path.join(lguDirectoryPath, `${slug}.json`);
+    if (fs.existsSync(file)) {
+      return { file, date: findDateField(readJsonCached(file)) };
+    }
+    return null;
+  }
+
+  for (const source of detailSources) {
+    if (relativePath.startsWith(source.prefix)) {
+      const slug = decodeURIComponent(relativePath.slice(source.prefix.length));
+      const data = readJsonCached(source.file);
+      const entry = Array.isArray(data)
+        ? data.find(item => item.slug === slug)
+        : null;
+      return { file: source.file, date: entry && findDateField(entry) };
+    }
+  }
+
+  if (relativePath.startsWith('/travel/visa-types/')) {
+    const id = decodeURIComponent(
+      relativePath.slice('/travel/visa-types/'.length)
+    );
+    const data = readJsonCached(visaTypesPath);
+    const entry = (data.categories || [])
+      .flatMap(category => category.visaTypes || [])
+      .find(visa => visa.id === id);
+    return { file: visaTypesPath, date: entry && findDateField(entry) };
+  }
+
+  return null;
+}
+
+function getGitCommitDate(file) {
+  if (gitDateCache.has(file)) return gitDateCache.get(file);
+
+  let date = null;
+  try {
+    const output = execFileSync(
+      'git',
+      ['log', '-1', '--format=%cs', '--', path.relative(projectRoot, file)],
+      {
+        cwd: projectRoot,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+        timeout: 5000,
+      }
+    ).trim();
+    date = normalizeDate(output);
+  } catch {
+    // A missing git binary or a shallow clone without this file's history
+    // must not break the build; fall through to the file mtime.
+    date = null;
+  }
+
+  gitDateCache.set(file, date);
+  return date;
+}
+
+function getLastmod(url) {
+  const source = resolveBackingSource(url);
+  if (!source) return null;
+  if (source.date) return source.date;
+
+  const gitDate = getGitCommitDate(source.file);
+  if (gitDate) return gitDate;
+
+  try {
+    return fs.statSync(source.file).mtime.toISOString().slice(0, 10);
+  } catch {
+    return null;
+  }
+}
+
 // Function to generate XML sitemap content
 function generateSitemapXml(urls) {
-  const currentDate = new Date().toISOString().split('T')[0];
-
   let xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`;
 
   urls.forEach(urlObj => {
+    const lastmod = getLastmod(urlObj.url);
     xml += `
   <url>
-    <loc>${urlObj.url}</loc>
-    <lastmod>${currentDate}</lastmod>
+    <loc>${urlObj.url}</loc>`;
+    if (lastmod) {
+      xml += `
+    <lastmod>${lastmod}</lastmod>`;
+    }
+    xml += `
     <changefreq>${urlObj.changefreq}</changefreq>
     <priority>${urlObj.priority}</priority>
   </url>`;
