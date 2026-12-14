@@ -36,8 +36,6 @@ type SymbolMedia = {
   fit?: 'contain' | 'cover';
 };
 
-// The coat of arms is described but not shown: the site does not use the
-// coat of arms or seal of the Philippines (see src/lib/brand.ts).
 const symbolMedia: Record<(typeof symbolIds)[number], SymbolMedia | null> = {
   flag: {
     src: '/assets/philippines/flag-of-the-philippines.svg',
