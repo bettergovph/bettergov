@@ -27,6 +27,21 @@ const MobileMenu: FC<Props> = ({ onClose }) => {
         </Link>
         {mainNavigation.map(item => {
           const key = item.label.toLowerCase();
+          const label = t(`navbar.${key}`, item.label);
+          if (!item.children) {
+            return (
+              <Link
+                key={item.label}
+                to={item.href}
+                target={item.target}
+                onClick={onClose}
+                className={cn(labelRow, 'border-b border-ed-rule')}
+              >
+                {label}
+              </Link>
+            );
+          }
+
           const open = openItem === item.label;
           return (
             <div key={item.label} className='border-b border-ed-rule'>
@@ -35,15 +50,13 @@ const MobileMenu: FC<Props> = ({ onClose }) => {
                 onClick={() => setOpenItem(open ? null : item.label)}
                 className={labelRow}
               >
-                <span>{t(`navbar.${key}`, item.label)}</span>
-                {item.children && (
-                  <ChevronDownIcon
-                    size={14}
-                    className={cn('transition-transform', open && 'rotate-180')}
-                  />
-                )}
+                <span>{label}</span>
+                <ChevronDownIcon
+                  size={14}
+                  className={cn('transition-transform', open && 'rotate-180')}
+                />
               </button>
-              {item.children && open && (
+              {open && (
                 <div className='ml-1 flex flex-col border-l-2 border-ed-rule py-1 pl-3'>
                   {item.children.map(child => (
                     <Link
