@@ -42,12 +42,13 @@ const DirectoryResults: FC<Props> = ({
   onClearFilters,
   showClear,
 }) => {
-  const [q, setQ] = useState('');
+  const [searchTerm, setSearchTerm] = useState('');
   const [view, setView] = useState<View>(initialView);
 
+  const q = searchTerm.trim();
   const results = useMemo(() => {
     const sorted = [...entries].sort((a, b) => a.name.localeCompare(b.name));
-    if (!q.trim()) return sorted;
+    if (!q) return sorted;
     const n = q.toLowerCase();
     return sorted.filter(e =>
       `${e.name} ${e.abbr ?? ''} ${e.head ?? ''} ${e.branch}`
@@ -69,8 +70,8 @@ const DirectoryResults: FC<Props> = ({
               type='search'
               aria-label='Search directory'
               placeholder={searchPlaceholder}
-              value={q}
-              onChange={e => setQ(e.target.value)}
+              value={searchTerm}
+              onChange={e => setSearchTerm(e.target.value)}
               className='block w-full border border-ed-ink bg-white py-3 pl-10 pr-4 font-sans-ed text-[15px] text-ed-ink outline-none placeholder:text-ed-ink-4'
             />
           </div>
@@ -118,10 +119,10 @@ const DirectoryResults: FC<Props> = ({
               </>
             )}
           </div>
-          {((q || showClear) && onClearFilters) || q ? (
+          {q || (showClear && onClearFilters) ? (
             <button
               onClick={() => {
-                setQ('');
+                setSearchTerm('');
                 onClearFilters?.();
               }}
               className='font-mono-ed text-[11px] uppercase tracking-[0.1em] text-ed-navy no-underline hover:text-ed-red'
