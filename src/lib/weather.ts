@@ -43,8 +43,8 @@ export const fetchWeatherData = async (): Promise<WeatherData[]> => {
     (key: string) => ({
       location: key,
       temperature: Math.round(data[key].main.temp), // Round temperature to nearest integer
-      condition: data[key].weather[0].description,
-      icon: mapWeatherIconToLucide(data[key].weather[0].icon),
+      condition: data[key].weather[0]?.description ?? 'Unavailable',
+      icon: mapWeatherIconToLucide(data[key].weather[0]?.icon ?? ''),
       humidity: data[key].main.humidity,
       windSpeed: data[key].wind.speed,
       pressure: data[key].main.pressure,

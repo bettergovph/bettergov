@@ -96,7 +96,7 @@ export interface WeatherData {
   condition: string;
   humidity: number;
   windSpeed: number;
-  description: string;
+  icon: string;
 }
 
 export interface ForexData {
