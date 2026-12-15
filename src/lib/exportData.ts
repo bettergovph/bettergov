@@ -34,7 +34,8 @@ export function exportToCSV(
             row[header] === null || row[header] === undefined
               ? ''
               : row[header];
-          const valueStr = String(value);
+          const valueStr =
+            typeof value === 'object' ? JSON.stringify(value) : String(value);
 
           if (
             valueStr.includes(',') ||
