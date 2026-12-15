@@ -234,6 +234,13 @@ const htmlToText = (html: string): string => {
 
   const el = document.createElement('div');
   el.innerHTML = html;
+  // textContent alone joins adjacent blocks and ignores line breaks.
+  el.querySelectorAll(
+    'p, br, hr, blockquote, li, h2, h3, h4, h5, h6, figure, figcaption, td, th, caption, div'
+  ).forEach(block => {
+    block.before(' ');
+    block.after(' ');
+  });
   return (el.textContent ?? '').replace(/\s+/g, ' ').trim();
 };
 

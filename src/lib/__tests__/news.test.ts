@@ -213,6 +213,12 @@ describe('news.ts', () => {
       );
     });
 
+    it('separates blocks and line breaks without splitting inline text', () => {
+      const html =
+        '<h2>Notice</h2><p>Re<strong>open</strong>ing<br>today.</p><ul><li>Manila</li><li>Cebu</li></ul>';
+      expect(htmlToExcerpt(html)).toBe('Notice Reopening today. Manila Cebu');
+    });
+
     it('truncates on a word boundary', () => {
       const excerpt = htmlToExcerpt(`<p>${'word '.repeat(80)}</p>`, 60);
       expect(excerpt.length).toBeLessThanOrEqual(61);
@@ -225,6 +231,11 @@ describe('news.ts', () => {
     it('rounds to whole minutes at 220wpm', () => {
       expect(readingMinutes(`<p>${'word '.repeat(220)}</p>`)).toBe(1);
       expect(readingMinutes(`<p>${'word '.repeat(660)}</p>`)).toBe(3);
+    });
+
+    it('counts the words on both sides of a paragraph break', () => {
+      const paragraph = `<p>${'word '.repeat(164)}word</p>`;
+      expect(readingMinutes(paragraph.repeat(2))).toBe(2);
     });
 
     it('never reports a zero-minute read for real text', () => {
