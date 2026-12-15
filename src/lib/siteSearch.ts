@@ -239,7 +239,6 @@ export function withSitePages(
         pages: SitePage[];
         indexed: Indexed[];
         siteTypes: Set<string>;
-        directorySlugs: Set<string | undefined>;
         directoryUrls: Map<string | undefined, string>;
       }
     | undefined;
@@ -250,9 +249,6 @@ export function withSitePages(
         pages,
         indexed: prepare(pages),
         siteTypes: new Set(pages.map(p => p.type)),
-        directorySlugs: new Set(
-          pages.filter(p => p.type === 'directory_item').map(p => p.slug)
-        ),
         directoryUrls: new Map(
           pages
             .filter(p => p.type === 'directory_item')
@@ -287,7 +283,7 @@ export function withSitePages(
     if (request.indexName !== INDEX_NAME) {
       return { remote: [request], build: ([result]) => result };
     }
-    const { pages, indexed, siteTypes, directorySlugs, directoryUrls } = load();
+    const { pages, indexed, siteTypes, directoryUrls } = load();
     const params = request.params ?? {};
     const query = String(params.query ?? '').trim();
     const terms = queryTerms(query);
@@ -318,6 +314,9 @@ export function withSitePages(
     // the index this page needs and which index pages contain it.
     const page = integer(params.page, 0);
     const start = page * hitsPerPage;
+    const listedDirectorySlugs = new Set(
+      listed.filter(p => p.type === 'directory_item').map(p => p.slug)
+    );
     const local = listed.slice(start, start + hitsPerPage);
     const need = hitsPerPage - local.length;
     const remoteStart = Math.max(0, start - listed.length);
@@ -383,7 +382,7 @@ export function withSitePages(
                 hit =>
                   !(
                     hit.type === 'directory_item' &&
-                    directorySlugs.has(hit.slug as string)
+                    listedDirectorySlugs.has(hit.slug as string)
                   )
               )
               .map(withSiteUrl)
