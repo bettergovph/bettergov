@@ -17,7 +17,7 @@
         "contact": "(078) 652-2017; 652-4112"
       },
       "vice_mayor": {
-        "name": "LEONCIO A. DALIN JR.",
+        "name": "BENJAMIN J. DY III",
         "contact": "(078) 652-4132; 652-2205"
       }
     },
@@ -28,18 +28,18 @@
         "contact": "(078) 624-1674"
       },
       "vice_mayor": {
-        "name": "KIRYLL S. BELLO",
+        "name": "JAY EVESON C. DIAZ",
         "contact": "(078) 624-0878; 325-3574"
       }
     },
     {
       "city": "Santiago",
       "mayor": {
-        "name": "ALYSSA SHEENA P. TAN-DY",
+        "name": "ALYSSA SHEENA P. TAN",
         "contact": "(078) 305-1104"
       },
       "vice_mayor": {
-        "name": "ALVIN N. ABAYA"
+        "name": "JAMAYNE C. TAN"
       }
     }
   ],
@@ -414,7 +414,7 @@
             "name": "JOELLE MATHEA S. PANGANIBAN"
           },
           "vice_mayor": {
-            "name": "REYNALDO T. PANGANIBAN"
+            "name": "LOURDES S. PANGANIBAN"
           }
         },
         {
@@ -424,24 +424,24 @@
             "name": "JOSEPH CHRISTIAN G. UY"
           },
           "vice_mayor": {
-            "name": "MELVIN S. MARTIN"
+            "name": "ROMEO R. TORIO"
           }
         },
         {
           "municipality": "Benito Soliven",
           "zip_code": "3331",
           "mayor": {
-            "name": "ROBERTO T. LUNGAN"
+            "name": "JOHN PAUL S. AZUR"
           },
           "vice_mayor": {
-            "name": "JOHN PAUL S. AZUR"
+            "name": "ROBERTO T. LUNGAN"
           }
         },
         {
           "municipality": "Burgos",
           "zip_code": "3322",
           "mayor": {
-            "name": "ISIS DOMINIQUE T. UY"
+            "name": "KERVIN FRANCIS G. UY"
           },
           "vice_mayor": {
             "name": "RUBEN A. GRAGASIN"
@@ -451,10 +451,10 @@
           "municipality": "Cabagan",
           "zip_code": "3328",
           "mayor": {
-            "name": "CHRISTOPHER A. MAMAUAG"
+            "name": "MILA A. MAMAUAG"
           },
           "vice_mayor": {
-            "name": "LOVIER V. MASIGAN"
+            "name": "FERDINAND R. FUGABAN"
           }
         },
         {
@@ -464,28 +464,28 @@
             "name": "CHARLTON L. UY"
           },
           "vice_mayor": {
-            "name": "BENJAMIN ISABELO R. DY"
+            "name": "MARIO I. ACOSTA"
           }
         },
         {
           "municipality": "Cordon",
           "zip_code": "3312",
           "mayor": {
-            "name": "LYNN M. ZUNIEGA-DY",
+            "name": "FLORENZ M. ZUNIEGA",
             "contact": "(078) 682-0445"
           },
           "vice_mayor": {
-            "name": "ABEGAIL V. SABLE"
+            "name": "LYNN M. ZUNIEGA"
           }
         },
         {
           "municipality": "Delfin Albano",
           "zip_code": "3326",
           "mayor": {
-            "name": "ARNOLD EDWARD P. CO"
+            "name": "THOMAS A. PUA JR."
           },
           "vice_mayor": {
-            "name": "THOMAS A. PUA JR."
+            "name": "ARNOLD EDWARD P. CO"
           }
         },
         {
@@ -495,24 +495,24 @@
             "name": "VICENTE D. MENDOZA"
           },
           "vice_mayor": {
-            "name": "REYNALDO D. DERIJE"
+            "name": "REA SYLVIA M. CANDIDO"
           }
         },
         {
           "municipality": "Divilacan",
           "zip_code": "3335",
           "mayor": {
-            "name": "VENTURITO C. BULAN"
+            "name": "FLORITA C. BULAN"
           },
           "vice_mayor": {
-            "name": "ALFREDO P. CUSTODIO"
+            "name": "CESAR P. TABBADA"
           }
         },
         {
           "municipality": "Echague",
           "zip_code": "3309",
           "mayor": {
-            "name": "FRANCIS FAUSTINO A. DY"
+            "name": "FAUSTINO A. DY"
           },
           "vice_mayor": {
             "name": "ALLAN P. TUPONG"
@@ -522,10 +522,10 @@
           "municipality": "Gamu",
           "zip_code": "3301",
           "mayor": {
-            "name": "TIMOTEO M. GALANZA"
+            "name": "XIAN-AL DEFENSOR A. GALANZA"
           },
           "vice_mayor": {
-            "name": "MITZI P. CUMIGAD"
+            "name": "ALFREDO P. BURKLEY JR."
           }
         },
         {
@@ -552,10 +552,10 @@
           "municipality": "Maconacon",
           "zip_code": "3333",
           "mayor": {
-            "name": "ROLLY M. QUEBRAL"
+            "name": "AIDA G. MANALAY"
           },
           "vice_mayor": {
-            "name": "MA. LYCELLE KATE D. VICENTE"
+            "name": "JOLLY A. TABERNER"
           }
         },
         {
@@ -565,17 +565,17 @@
             "name": "JOSE PHILIP F. CALDERON"
           },
           "vice_mayor": {
-            "name": "DIOSDADO B. FELIPE"
+            "name": "DEO ANGELO G. ELEFANTE"
           }
         },
         {
           "municipality": "Naguilian",
           "zip_code": "3302",
           "mayor": {
-            "name": "JUAN R. CAPUCHINO"
+            "name": "EDGAR R. CAPUCHINO"
           },
           "vice_mayor": {
-            "name": "ISIDRO D. ACOSTA"
+            "name": "JUAN R. CAPUCHINO"
           }
         },
         {
@@ -592,10 +592,10 @@
           "municipality": "Quezon",
           "zip_code": "3324",
           "mayor": {
-            "name": "JIMMY S. GAMAZON JR."
+            "name": "DARYL G. GASCON"
           },
           "vice_mayor": {
-            "name": "DARYL G. GASCON"
+            "name": "JIMMY S. GAMAZON JR."
           }
         },
         {
@@ -612,7 +612,9 @@
           "municipality": "Ramon",
           "zip_code": "3319",
           "mayor": {
-            "name": "JESUS D. LADDARAN"
+            "name": "GIOVANNI M. VIZCARRA",
+            "contact": "(078) 323-2796",
+            "email": "lguramon@gmail.com"
           },
           "vice_mayor": {
             "name": "DENNIS JON A. DELA CRUZ"
@@ -625,34 +627,34 @@
             "name": "MARIA LOURDES P. RESPICIO-SAGUBAN"
           },
           "vice_mayor": {
-            "name": "ANTHONY P. RESPICIO"
+            "name": "JERYLL HAROLD P. RESPICIO"
           }
         },
         {
           "municipality": "Roxas",
           "zip_code": "3320",
           "mayor": {
-            "name": "JONATHAN JOSE C. CALDERON"
+            "name": "BENEDICT C. CALDERON"
           },
           "vice_mayor": {
-            "name": "NICK M. SEBASTIAN"
+            "name": "SUSANA U. MAGNO"
           }
         },
         {
           "municipality": "San Agustin",
           "zip_code": "3314",
           "mayor": {
-            "name": "CESAR A. MONDALA"
+            "name": "RADEN A. MONDALA"
           },
           "vice_mayor": {
-            "name": "OLIVER D. MICU"
+            "name": "CESAR A. MONDALA"
           }
         },
         {
           "municipality": "San Guillermo",
           "zip_code": "3308",
           "mayor": {
-            "name": "FELIPE N. GUYUD JR."
+            "name": "FELIPE C. GUYUD III"
           },
           "vice_mayor": {
             "name": "BERNARDINE M. LUCAS"
@@ -665,7 +667,7 @@
             "name": "VILMER B. BRAVO"
           },
           "vice_mayor": {
-            "name": "LEONARDO A. TUMAMAO"
+            "name": "ARTEMIO G. TUMAMAO JR."
           }
         },
         {
@@ -675,17 +677,17 @@
             "name": "FAUSTINO U. DY IV"
           },
           "vice_mayor": {
-            "name": "TEMESTOCLES A. SANTOS"
+            "name": "TEMESTOCLES A. SANTOS JR."
           }
         },
         {
           "municipality": "San Mariano",
           "zip_code": "3332",
           "mayor": {
-            "name": "EDGAR T. GO"
+            "name": "ANA CRISTINA S. GO"
           },
           "vice_mayor": {
-            "name": "DEAN ANTHONY G. DOMALANTA"
+            "name": "EDGAR T. GO"
           }
         },
         {
@@ -695,37 +697,37 @@
             "name": "GREGORIO A. PUA"
           },
           "vice_mayor": {
-            "name": "ARVIN M. BARANGAN"
+            "name": "ALAN L. CABACUNGAN"
           }
         },
         {
           "municipality": "San Pablo",
           "zip_code": "3329",
           "mayor": {
-            "name": "ANTONIO N. MIRO JR."
+            "name": "ANTONIO JOSE T. MIRO III"
           },
           "vice_mayor": {
-            "name": "ANTONIO JOSE T. MIRO"
+            "name": "ANTONIO N. MIRO JR."
           }
         },
         {
           "municipality": "Santa Maria",
           "zip_code": "3330",
           "mayor": {
-            "name": "HILARIO G. PAGAUITAN"
+            "name": "MICHAEL ABRAHAM G. PAGAUITAN"
           },
           "vice_mayor": {
-            "name": "MICHAEL ABRAHAM G. PAGAUITAN"
+            "name": "HILARIO G. PAGAUITAN"
           }
         },
         {
           "municipality": "Santo Tomas",
           "zip_code": "3327",
           "mayor": {
-            "name": "ANTONIO M. TALAUE"
+            "name": "LEANDRO ANTONIO P. TALAUE"
           },
           "vice_mayor": {
-            "name": "AMADO P. TALAUE"
+            "name": "ANTONIO M. TALAUE"
           }
         },
         {
