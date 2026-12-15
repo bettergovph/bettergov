@@ -78,6 +78,12 @@ const getListFor = (category: CategoryId): Hotline[] => {
   }
 };
 
+const getCallNumber = (label: string) => {
+  if (/\btext\b/i.test(label)) return null;
+  const number = label.replace(/\s+\([^()]+\)$/, '').replace(/[()\s-]/g, '');
+  return /^\+?\d+$/.test(number) ? number : null;
+};
+
 const Hotlines: FC = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [activeCategory, setActiveCategory] = useState<CategoryId>('all');
@@ -109,7 +115,7 @@ const Hotlines: FC = () => {
     <main className='min-h-screen bg-white font-sans-ed text-ed-ink antialiased'>
       <PageMasthead
         title='When you need help now'
-        lede='Emergency, disaster, and government hotlines — nationally available and updated from official sources. Tap any number to call directly.'
+        lede='Emergency, disaster, and government hotlines — nationally available and updated from official sources. Tap a linked number to call directly.'
       >
         <div className='relative max-w-xl'>
           <SearchIcon
@@ -217,21 +223,34 @@ const Hotlines: FC = () => {
                       )}
                     </div>
                     <div className='flex flex-col gap-2 border-l border-ed-rule pl-5 max-md:border-l-0 max-md:pl-0 max-md:pt-2'>
-                      {h.numbers.map((n, idx) => (
-                        <a
-                          key={idx}
-                          href={`tel:${n.replace(/[^0-9+]/g, '')}`}
-                          className={cn(
-                            'inline-flex items-center gap-2 font-mono-ed text-[15px] font-medium no-underline',
-                            isCritical
-                              ? 'text-ed-red hover:text-ed-red-ink'
-                              : 'text-ed-navy hover:text-ed-navy-ink'
-                          )}
-                        >
-                          <PhoneIcon size={14} className='shrink-0' />
-                          <span>{n}</span>
-                        </a>
-                      ))}
+                      {h.numbers.map((n, idx) => {
+                        const number = getCallNumber(n);
+                        if (!number) {
+                          return (
+                            <span
+                              key={idx}
+                              className='font-mono-ed text-[15px]'
+                            >
+                              {n}
+                            </span>
+                          );
+                        }
+                        return (
+                          <a
+                            key={idx}
+                            href={`tel:${number}`}
+                            className={cn(
+                              'inline-flex items-center gap-2 font-mono-ed text-[15px] font-medium no-underline',
+                              isCritical
+                                ? 'text-ed-red hover:text-ed-red-ink'
+                                : 'text-ed-navy hover:text-ed-navy-ink'
+                            )}
+                          >
+                            <PhoneIcon size={14} className='shrink-0' />
+                            <span>{n}</span>
+                          </a>
+                        );
+                      })}
                     </div>
                   </li>
                 );
