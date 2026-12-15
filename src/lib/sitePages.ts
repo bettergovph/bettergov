@@ -99,6 +99,13 @@ const OTHER_PAGES: Omit<SitePage, 'objectID' | 'type'>[] = [
       'Official online presence of Philippine government agencies, bureaus, SUCs, and diplomatic posts.',
   },
   {
+    name: 'Service status',
+    url: '/services/status',
+    section: 'Services',
+    description:
+      'Whether each online government service is live, under maintenance or down.',
+  },
+  {
     name: 'Flood control projects',
     url: '/flood-control-projects',
     section: 'Transparency',

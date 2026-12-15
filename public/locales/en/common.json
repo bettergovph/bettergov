@@ -137,5 +137,46 @@
     "title": "News is coming soon",
     "body": "Our news feed is under maintenance while we set it up for BetterGov.ph. In the meantime, you can read the latest government news on the Philippine News Agency website.",
     "link": "Go to the Philippine News Agency"
+  },
+  "serviceStatus": {
+    "title": "Service status",
+    "lede": "Is a commonly used government service working right now? We check the most-used online government services every few minutes and show whether each is live, under maintenance or down.",
+    "lastChecked": "Last checked",
+    "cadence": "each service every {{n}} min",
+    "unavailableTag": "Status unavailable",
+    "unavailableTitle": "We can’t load the latest status right now.",
+    "unavailableBody": "The services below may still be working. Try again in a few minutes.",
+    "noChecksYet": "The first checks are still running. Status will appear here shortly.",
+    "allClear": "No reported problems: every service we could check is live.",
+    "problems": "{{down}} down, {{maintenance}} under maintenance and {{degraded}} having issues.",
+    "filterLabel": "Filter by status",
+    "all": "All services",
+    "loading": "Loading status…",
+    "noMatches": "No services match this filter.",
+    "clearFilters": "Clear filters",
+    "opensNewTab": "(opens in a new tab)",
+    "checked": "Checked",
+    "notChecked": "Not checked yet",
+    "howLabel": "How we check",
+    "scope": "We track the online services people use most, such as passport appointments, NBI clearance, PSA certificates, BIR, LTO, SSS, PhilHealth and Pag-IBIG, rather than every service in the directory.",
+    "how1": "A BetterGov.ph checker visits each service’s link on a schedule. Many government sites show a maintenance page while still answering normally, so we also read the page’s title and headings for notices such as “Under maintenance” or “Pansamantalang hindi available”.",
+    "how2": "A service is marked down only after it fails two checks in a row. Some sites block automated visitors, or use a security certificate our checker can’t verify; we mark those “Unsupported”. That says nothing about whether the site works: it may open fine in your browser.",
+    "how3": "This page is unofficial and may lag behind the real status by a few minutes. For announcements, check the agency’s own website or social media.",
+    "state": {
+      "operational": "Live",
+      "maintenance": "Maintenance",
+      "degraded": "Having issues",
+      "down": "Down",
+      "unsupported": "Unsupported",
+      "pending": "Not checked yet"
+    },
+    "meaning": {
+      "operational": "The site answered normally.",
+      "maintenance": "The site says it is under maintenance or temporarily unavailable.",
+      "degraded": "The site was slow or failed once; we are checking it again.",
+      "down": "The site failed two checks in a row.",
+      "unsupported": "Automatic status checks aren’t supported for this site: it blocks automated visitors, or our checker can’t verify its security certificate. It may still work in your browser.",
+      "pending": "This service has not been checked yet."
+    }
   }
 }

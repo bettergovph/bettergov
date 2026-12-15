@@ -30,9 +30,15 @@
       "binding": "WEATHER_KV",
       "id": "7e1c950bb42d4282b13e3e9524ce5335",
     },
+    {
+      // No id: `wrangler deploy` provisions this namespace on first deploy
+      // (wrangler 4 automatic provisioning). Holds the service-status snapshot.
+      "binding": "STATUS_KV",
+    },
   ],
   "triggers": {
-    "crons": ["0 * * * *"],
+    // Hourly: weather and forex. Every 5 minutes: service status checks.
+    "crons": ["0 * * * *", "*/5 * * * *"],
   },
   "assets": {
     "directory": "./dist",

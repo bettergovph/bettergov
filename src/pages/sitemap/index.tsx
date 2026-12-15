@@ -85,6 +85,7 @@ const groups: SitemapGroup[] = [
     routes: [
       { title: 'All Services', path: '/services' },
       { title: 'Government Websites Directory', path: '/services/websites' },
+      { title: 'Service Status', path: '/services/status' },
       { title: 'Business & Trade', path: '/services?category=business-trade' },
       {
         title: 'Certificates & IDs',

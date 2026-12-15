@@ -97,6 +97,7 @@ import ContractorDetail from './pages/flood-control-projects/contractors/[contra
 
 // Services Pages
 import WebsitesDirectory from './pages/services/websites';
+import ServiceStatusPage from './pages/services/status';
 
 // Sitemap Page
 import SitemapPage from './pages/sitemap';
@@ -204,6 +205,7 @@ function App() {
 
             {/* Services Routes */}
             <Route path='/services/websites' element={<WebsitesDirectory />} />
+            <Route path='/services/status' element={<ServiceStatusPage />} />
 
             {/* Travel Routes */}
             <Route path='/travel'>

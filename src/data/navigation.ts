@@ -57,10 +57,17 @@ export const mainNavigation: NavigationItem[] = [
   {
     label: 'Services',
     href: '/services',
-    children: (serviceCategories.categories as Category[]).map(category => ({
-      label: category.category,
-      href: `/services?category=${category.slug}`,
-    })),
+    children: [
+      ...(serviceCategories.categories as Category[]).map(category => ({
+        label: category.category,
+        href: `/services?category=${category.slug}`,
+      })),
+      {
+        label: 'Service status',
+        href: '/services/status',
+        blurb: 'Which online services are live, under maintenance or down.',
+      },
+    ],
   },
   {
     label: 'News',
