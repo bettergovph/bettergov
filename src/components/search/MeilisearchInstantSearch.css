@@ -164,7 +164,7 @@ form.ais-SearchBox-form:not(:focus-within) .ais-SearchBox-input {
 }
 
 input.ais-SearchBox-input::placeholder {
-  color: #9ca3af; /* text-gray-400 */
+  color: var(--color-ed-ink-4);
   opacity: 1; /* Firefox otherwise dims it */
 }
 

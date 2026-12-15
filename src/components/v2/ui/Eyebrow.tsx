@@ -7,7 +7,7 @@ type Props = HTMLAttributes<HTMLSpanElement> & {
 
 const toneClasses: Record<NonNullable<Props['tone']>, string> = {
   default: 'text-ed-ink-3',
-  onDark: 'text-white/70',
+  onDark: 'text-white/80',
   navy: 'text-ed-navy',
   red: 'text-ed-red',
 };

@@ -55,7 +55,9 @@ const MastheadTop: FC = () => {
         {/* Weather and forex are desktop-only — below xl they overflow the row. */}
         {weather.length > 0 && (
           <span className='inline-flex items-center gap-3 max-xl:hidden'>
-            <span className='text-ed-rule-strong'>|</span>
+            <span aria-hidden='true' className='text-ed-rule-strong'>
+              |
+            </span>
             <span className='inline-flex items-center gap-3 tabular-nums'>
               {weather.map(w => (
                 <span
@@ -72,7 +74,9 @@ const MastheadTop: FC = () => {
         )}
         {currentRate && (
           <span className='inline-flex items-center gap-3 max-xl:hidden'>
-            <span className='text-ed-rule-strong'>|</span>
+            <span aria-hidden='true' className='text-ed-rule-strong'>
+              |
+            </span>
             <span className='inline-flex items-center gap-1.5 tabular-nums'>
               <span>{currentRate.code}</span>
               <span className='text-ed-ink'>
@@ -92,21 +96,27 @@ const MastheadTop: FC = () => {
         >
           {t('masthead.hotlines', 'Hotlines')}
         </Link>
-        <span className='text-ed-rule-strong'>|</span>
+        <span aria-hidden='true' className='text-ed-rule-strong'>
+          |
+        </span>
         <Link
           to='/contact'
           className='text-ed-ink-3 no-underline hover:text-ed-navy'
         >
           {t('masthead.contact', 'Contact')}
         </Link>
-        <span className='text-ed-rule-strong'>|</span>
+        <span aria-hidden='true' className='text-ed-rule-strong'>
+          |
+        </span>
         <Link
           to='/accessibility'
           className='text-ed-ink-3 no-underline hover:text-ed-navy'
         >
           {t('masthead.accessibility', 'Accessibility')}
         </Link>
-        <span className='text-ed-rule-strong'>|</span>
+        <span aria-hidden='true' className='text-ed-rule-strong'>
+          |
+        </span>
         <a
           href={ABOUT_URL}
           target='_blank'
@@ -115,7 +125,9 @@ const MastheadTop: FC = () => {
         >
           {t('masthead.about', 'About')}
         </a>
-        <span className='text-ed-rule-strong'>|</span>
+        <span aria-hidden='true' className='text-ed-rule-strong'>
+          |
+        </span>
         <LangToggle />
       </nav>
     </div>

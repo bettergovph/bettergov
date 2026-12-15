@@ -102,7 +102,7 @@ const GuidesIndex: FC = () => {
                 )}
               >
                 {c}
-                <span className='ml-2 opacity-65'>{counts[c]}</span>
+                <span className='ml-2'>{counts[c]}</span>
               </button>
             ))}
           </div>

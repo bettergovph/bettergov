@@ -455,7 +455,7 @@ const GovPhChatbot: React.FC = () => {
                 onKeyDown={handleKeyDown}
                 placeholder='Ask about passports, IDs, benefits, permits…'
                 maxLength={4000}
-                className='max-h-32 min-h-[1.5rem] flex-1 resize-none bg-transparent text-sm leading-6 text-gray-900 outline-none placeholder:text-gray-500 field-sizing-content'
+                className='max-h-32 min-h-[1.5rem] flex-1 resize-none bg-transparent text-sm leading-6 text-gray-900 outline-none placeholder:text-gray-700 field-sizing-content'
               />
               {isBusy ? (
                 <button
@@ -479,7 +479,7 @@ const GovPhChatbot: React.FC = () => {
                 </button>
               )}
             </div>
-            <p className='mt-2 px-1 text-[11px] leading-snug text-gray-500'>
+            <p className='mt-2 px-1 text-[11px] leading-snug text-gray-700'>
               Answers are AI-generated and can be wrong. Confirm with the agency
               before acting on them.
             </p>
@@ -560,7 +560,7 @@ const AssistantMessage: React.FC<{
         ) : null}
         <div
           className={cn(
-            'flex items-center gap-2 text-xs text-gray-500',
+            'flex items-center gap-2 text-xs text-gray-700',
             message.text && 'mt-2'
           )}
         >
