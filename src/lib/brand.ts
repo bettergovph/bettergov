@@ -6,8 +6,10 @@
  * an asset can be swapped in one place. Every version of the BetterGov.ph logo
  * is at https://github.com/bettergovph/logo.
  *
- * The site does not use the coat of arms or seal of the Philippines anywhere:
- * it may not be used by an unofficial site. Use the BetterGov.ph logo instead.
+ * The site does not use the coat of arms or seal of the Philippines as its own
+ * emblem: an unofficial site may not. Use the BetterGov.ph logo instead. The
+ * About the Philippines page shows the coat of arms only to illustrate it as
+ * one of the national symbols.
  */
 
 /** Site name used in page titles, link labels and meta tags. */
