@@ -76,6 +76,7 @@ const NewsIndex: FC = () => {
     let cancelled = false;
     setIsLoading(true);
     setError(null);
+    setResult(null);
 
     fetchNewsList({
       page: currentPage,
