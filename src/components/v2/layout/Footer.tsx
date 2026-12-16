@@ -87,7 +87,7 @@ const Footer: FC = () => {
     },
     {
       label: t('footerNav.judicial', 'Judicial'),
-      href: '/government/constitutional',
+      href: '/government/judicial',
     },
     {
       label: t('footerNav.constitutional', 'Constitutional'),
