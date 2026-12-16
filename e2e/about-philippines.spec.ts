@@ -18,11 +18,10 @@ test.describe('About the Philippines', () => {
       page.getByText('Facts last verified 8 September 2026')
     ).toBeVisible();
 
-    // Six symbols, five images: the coat of arms is described but not shown.
-    await expect(page.locator('main img[src*="coat-of-arms"]')).toHaveCount(0);
+    // Each of the six symbols has an image.
     const symbolImages = page.locator('main figure img');
-    await expect(symbolImages).toHaveCount(5);
-    for (let index = 0; index < 5; index += 1) {
+    await expect(symbolImages).toHaveCount(6);
+    for (let index = 0; index < 6; index += 1) {
       const image = symbolImages.nth(index);
       await expect(image).toHaveAttribute('alt', /\S+/);
       await expect(image).toHaveAttribute('src', /^\/assets\/philippines\//);
