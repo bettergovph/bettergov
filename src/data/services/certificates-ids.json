@@ -241,7 +241,7 @@
   },
   {
     "service": "Get a PWD ID",
-    "url": "http://www.ncda.gov.ph/2009/07/apply-fo-pwd-id-card/",
+    "url": "https://ncda.gov.ph/",
     "id": "bf434e20-7943-4ff5-aee9-5935fc7ab0d7",
     "slug": "get-a-pwd-id",
     "published": true,
@@ -255,7 +255,13 @@
       "slug": "id"
     },
     "createdAt": "2025-06-06T11:30:06.318Z",
-    "updatedAt": "2025-06-06T11:30:06.318Z"
+    "updatedAt": "2025-06-06T11:30:06.318Z",
+    "agency": "National Council on Disability Affairs (NCDA)",
+    "endpointType": "Local application guidance",
+    "description": "For in-person registration, visit your local Persons with Disability Affairs Office (PDAO) or city or municipal social welfare and development office.",
+    "scope": "Your local government handles applications. Ask about assisted registration if you cannot visit in person.",
+    "officialGuidanceUrl": "https://ncda.gov.ph/2026/09/09/institutionalization-and-implementation-of-a-unified-persons-with-disabilities-identification-system-administrative-order-no-001-series-of-2026/",
+    "lastVerifiedAt": "2026-12-22T14:30:15.000Z"
   },
   {
     "service": "Get a MySSS Card",
