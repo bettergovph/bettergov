@@ -71,6 +71,7 @@ import RegionalLGUPage from './pages/government/local/[region]';
 
 // Search Page
 import SearchPage from './pages/Search';
+import DirectoryRedirect from './pages/DirectoryRedirect';
 
 // News (e.gov.ph)
 import NewsIndex from './pages/news';
@@ -151,6 +152,10 @@ function App() {
             <Route path='/contact' element={<ContactUs />} />
             <Route path='/accessibility' element={<AccessibilityPage />} />
             <Route path='/search' element={<SearchPage />} />
+            <Route path='/directory'>
+              <Route index element={<Navigate to='/government' replace />} />
+              <Route path=':slug' element={<DirectoryRedirect />} />
+            </Route>
             <Route path='/news'>
               <Route index element={<NewsIndex />} />
               <Route path=':id' element={<NewsArticlePage />} />

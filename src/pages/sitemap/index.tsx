@@ -34,7 +34,7 @@ const groups: SitemapGroup[] = [
       { title: 'Home', path: '/' },
       { title: 'About', path: '/about' },
       { title: 'Search', path: '/search' },
-      { title: 'Directory', path: '/directory' },
+      { title: 'Directory', path: '/government' },
     ],
   },
   {

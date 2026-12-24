@@ -8,7 +8,11 @@ import {
   Configure,
   Stats,
 } from 'react-instantsearch';
+import { Link } from 'react-router-dom';
 import { createSearchClient } from '../../lib/search';
+import { resolveHitLink } from '../../lib/searchResults';
+import { withSitePages } from '../../lib/siteSearch';
+import { buildSitePages } from '../../lib/sitePages';
 import 'instantsearch.css/themes/satellite.css'; // Or your preferred theme
 import './MeilisearchInstantSearch.css'; // For custom styles
 
@@ -27,7 +31,7 @@ interface SearchHit {
   slug?: string;
 }
 
-const { searchClient } = createSearchClient({
+const { searchClient: indexClient } = createSearchClient({
   primaryKey: 'slug',
   keepZeroFacets: true,
   meiliSearchParams: {
@@ -53,6 +57,10 @@ const { searchClient } = createSearchClient({
     ],
   },
 });
+
+// Index entries carry no BETTERGOV.PH link of their own; withSitePages gives
+// them their directory page, the same as on the search page.
+const searchClient = withSitePages(indexClient, buildSitePages);
 
 interface HitProps {
   hit: {
@@ -83,21 +91,15 @@ interface HitProps {
   };
 }
 
-const Hit: FC<HitProps> = ({ hit }) => {
+export const Hit: FC<HitProps> = ({ hit }) => {
   const title = hit.service || hit.name || hit.office_name || hit.office;
-  const link = hit.url || `/directory/${hit.slug}`;
+  const { href, external } = resolveHitLink(hit);
 
-  return (
-    <article className='hit-item p-4 border-b border-gray-200 hover:bg-gray-50'>
-      <a
-        href={link}
-        target='_blank'
-        rel='noopener noreferrer'
-        className='block'
-      >
-        <h2 className='text-lg font-semibold text-blue-600 hover:underline'>
-          {title}
-          {/* <Highlight
+  const content = (
+    <>
+      <h2 className='text-lg font-semibold text-blue-600 hover:underline'>
+        {title}
+        {/* <Highlight
             attribute={
               hit.service
                 ? 'service'
@@ -109,45 +111,63 @@ const Hit: FC<HitProps> = ({ hit }) => {
             }
             hit={hit as SearchHit}
           /> */}
-        </h2>
-        {hit.description && (
-          <p className='text-sm text-gray-800 mt-1'>
-            <Snippet attribute='description' hit={hit as SearchHit} />
-          </p>
+      </h2>
+      {hit.description && (
+        <p className='text-sm text-gray-800 mt-1'>
+          <Snippet attribute='description' hit={hit as SearchHit} />
+        </p>
+      )}
+      <div className='text-xs text-gray-800'>
+        {hit.category && (
+          <span>
+            <Highlight
+              attribute={hit.category?.name ? 'category.name' : 'category'}
+              hit={hit as SearchHit}
+            />
+            {' > '}
+          </span>
         )}
-        <div className='text-xs text-gray-800'>
-          {hit.category && (
-            <span>
-              <Highlight
-                attribute={hit.category?.name ? 'category.name' : 'category'}
-                hit={hit as SearchHit}
-              />
-              {' > '}
-            </span>
-          )}
-          {hit.subcategory && (
-            <span>
-              <Highlight
-                attribute={
-                  hit.subcategory?.name ? 'subcategory.name' : 'subcategory'
-                }
-                hit={hit as SearchHit}
-              />{' '}
-            </span>
-          )}
-          {hit.address && (
-            <span>
-              <Highlight attribute='address' hit={hit as SearchHit} />
-              {' > '}
-            </span>
-          )}
-        </div>
-        {(hit.url || hit.website) && (
-          <p className='text-xs text-blue-500 mt-1 truncate'>
-            {hit.url || hit.website}
-          </p>
+        {hit.subcategory && (
+          <span>
+            <Highlight
+              attribute={
+                hit.subcategory?.name ? 'subcategory.name' : 'subcategory'
+              }
+              hit={hit as SearchHit}
+            />{' '}
+          </span>
         )}
-      </a>
+        {hit.address && (
+          <span>
+            <Highlight attribute='address' hit={hit as SearchHit} />
+            {' > '}
+          </span>
+        )}
+      </div>
+      {(hit.url || hit.website) && (
+        <p className='text-xs text-blue-500 mt-1 truncate'>
+          {hit.url || hit.website}
+        </p>
+      )}
+    </>
+  );
+
+  return (
+    <article className='hit-item p-4 border-b border-gray-200 hover:bg-gray-50'>
+      {external ? (
+        <a
+          href={href}
+          target='_blank'
+          rel='noopener noreferrer'
+          className='block'
+        >
+          {content}
+        </a>
+      ) : (
+        <Link to={href} className='block'>
+          {content}
+        </Link>
+      )}
     </article>
   );
 };
