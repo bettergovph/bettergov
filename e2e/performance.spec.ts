@@ -8,7 +8,7 @@ test.describe('Performance', () => {
 
     // Wait for the main content to be visible
     await expect(
-      page.getByRole('heading', { name: /Welcome to GOV\.PH/i })
+      page.getByRole('heading', { name: /Welcome to BETTERGOV\.PH/i })
     ).toBeVisible();
 
     const loadTime = Date.now() - startTime;

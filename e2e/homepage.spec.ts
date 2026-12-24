@@ -7,15 +7,18 @@ test.describe('Homepage', () => {
     // Check page title
     await expect(page).toHaveTitle(/GOV\.PH/);
 
-    // Check navbar is visible
-    await expect(page.locator('nav')).toBeVisible();
+    // Check header is visible
+    const banner = page.getByRole('banner');
+    await expect(banner).toBeVisible();
 
     // Check logo and site name
-    await expect(page.getByRole('link', { name: /GOV\.PH/i })).toBeVisible();
+    await expect(
+      banner.getByRole('link', { name: 'BETTERGOV.PH home' })
+    ).toBeVisible();
 
     // Check hero section
     await expect(
-      page.getByRole('heading', { name: /Welcome to GOV\.PH/i })
+      page.getByRole('heading', { name: /Welcome to BETTERGOV\.PH/i })
     ).toBeVisible();
 
     // Check search input exists
@@ -62,18 +65,20 @@ test.describe('Homepage', () => {
 
     if (isMobile) {
       // Mobile menu button should be visible
-      const menuButton = page.getByRole('button', { name: /Open main menu/i });
+      const menuButton = page.getByRole('button', { name: 'Toggle menu' });
       await expect(menuButton).toBeVisible();
 
       // Click menu button
       await menuButton.click();
 
-      // Mobile menu should be visible
-      await expect(menuButton).toBeVisible();
+      // Mobile menu should be open
+      await expect(menuButton).toHaveAttribute('aria-expanded', 'true');
     } else {
       // Desktop navigation should be visible
       await expect(
-        page.locator('nav').getByText('The Philippines').first()
+        page
+          .getByRole('navigation', { name: 'Primary' })
+          .getByRole('button', { name: 'Philippines' })
       ).toBeVisible();
     }
   });

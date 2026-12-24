@@ -2,47 +2,33 @@ import { test, expect } from '@playwright/test';
 import { mobileCheck } from './utils/device';
 
 test.describe('Critical User Flows', () => {
-  test('PhilSys National ID registration button should work', async ({
-    page,
-  }) => {
+  test('National ID quick link should work', async ({ page }) => {
     await page.goto('/');
 
-    // Find the PhilSys registration section
-    const philSysSection = page
-      .locator('section')
-      .filter({ hasText: 'PhilSys National ID Registration' });
-    await expect(philSysSection).toBeVisible();
+    const link = page
+      .locator('main')
+      .getByRole('link', { name: 'National ID', exact: true });
 
-    const link = philSysSection.getByRole('link').first();
-    const registerButton = link
-      .getByRole('button', {
-        name: 'Register Now',
-      })
-      .first();
-
-    await expect(registerButton).toBeVisible();
-    await expect(link).toHaveAttribute(
-      'href',
-      'https://philsys.gov.ph/registration-process'
-    );
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute('href', /subcategory=id/);
   });
 
   test('search for government services', async ({ page }) => {
     await page.goto('/services');
 
     await expect(
-      page.getByRole('heading', { name: 'Government Services', exact: true })
+      page.getByRole('heading', { level: 1, name: 'Government services' })
     ).toBeVisible();
 
-    const searchBox = page.getByPlaceholder('Search for services...');
+    const searchBox = page.getByRole('textbox', {
+      name: 'Search government services',
+    });
 
     await searchBox.fill('passport');
     await searchBox.press('Enter');
 
-    const resultGrid = page.getByLabel('List of government services');
-    await expect(
-      resultGrid.getByRole('button', { name: 'Passport and Travel' }).first()
-    ).toBeVisible();
+    const results = page.locator('#services-results ul[role="list"] > li');
+    await expect(results.first()).toContainText(/passport/i);
   });
 
   test('language switcher should work', async ({ page }) => {
@@ -50,7 +36,7 @@ test.describe('Critical User Flows', () => {
     await page.goto('/');
 
     if (isMobile) {
-      await page.getByRole('button', { name: 'Open main menu' }).click();
+      await page.getByRole('button', { name: 'Toggle menu' }).click();
     }
 
     // Find language switcher
@@ -79,23 +65,14 @@ test.describe('Critical User Flows', () => {
 
     // Check page loaded
     await expect(
-      page.getByRole('heading', {
-        name: 'Philippines Emergency Hotlines',
-        exact: true,
-      })
+      page.getByRole('heading', { level: 1, name: 'When you need help now' })
     ).toBeVisible();
 
-    const hotlineGrid = page.locator('div.grid').first();
-    const hotlineBox = hotlineGrid.locator('div.bg-white').first();
-    const heading = hotlineBox.getByRole('heading', {
-      name: 'National Emergency Hotline',
-      exact: true,
-    });
-    const contact = hotlineBox.locator('div > div').first();
-
     // Check for critical hotline numbers
-    await expect(heading).toBeVisible();
-    await expect(contact.getByText('911')).toBeVisible();
+    const hotline = page
+      .getByRole('listitem')
+      .filter({ hasText: 'National Emergency Hotline' });
+    await expect(hotline.getByRole('link', { name: '911' })).toBeVisible();
   });
 
   test('government departments page should load', async ({ page }) => {
@@ -103,33 +80,69 @@ test.describe('Critical User Flows', () => {
 
     // Check page loaded
     await expect(
-      page.getByRole('heading', { name: 'The Philippine Government Directory' })
+      page.getByRole('heading', { level: 1, name: 'Cabinet departments' })
     ).toBeVisible();
 
-    // Check for some department cards
+    // Check that departments are listed
     await expect(
-      page
-        .getByRole('heading', { name: 'Government Departments', exact: true })
-        .first()
+      page.getByText(/Showing [1-9]\d* of \d+ departments/)
     ).toBeVisible();
   });
 
   test('weather page should display weather information', async ({ page }) => {
+    // The cities /api/weather serves (functions/api/weather.ts), each with its
+    // own values so that one city's reading can't pass for another's
+    const cities = [
+      { name: 'manila', temp: 31, humidity: 71 },
+      { name: 'cebu', temp: 29, humidity: 76 },
+      { name: 'davao', temp: 28, humidity: 82 },
+      { name: 'baguio', temp: 19, humidity: 93 },
+    ];
+
+    // CI has no weather API key, so serve a fixed response
+    await page.route('**/api/weather', route =>
+      route.fulfill({
+        json: Object.fromEntries(
+          cities.map(({ name, temp, humidity }) => [
+            name,
+            {
+              main: { temp, humidity, pressure: 1010 },
+              weather: [{ description: 'few clouds', icon: '02d' }],
+              wind: { speed: 2 },
+              visibility: 10000,
+            },
+          ])
+        ),
+      })
+    );
+
     await page.goto('/data/weather');
 
     // Check page loaded
-    const weatherGrid = page
-      .locator('div.grid.grid-cols-1.lg\\:grid-cols-3')
-      .first();
-
-    await expect(weatherGrid).toBeVisible();
-
-    const locations = weatherGrid.locator('div.bg-white').first();
-    const weatherInfo = weatherGrid.locator('div.lg\\:col-span-2').first();
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Weather' })
+    ).toBeVisible();
 
     // Check for weather sections
-    await expect(locations).toContainText(/Manila/i);
-    await expect(weatherInfo).toContainText(/Manila/i);
+    const main = page.locator('main');
+    await expect(main.getByText('Major cities')).toBeVisible();
+    await expect(main.getByText('All cities')).toBeVisible();
+
+    // Each city appears twice: its "Major cities" card and its "All cities" row
+    for (const { name, temp, humidity } of cities) {
+      const entries = main.getByText(new RegExp(`^${name}$`, 'i'));
+      await expect(entries).toHaveCount(2);
+      await expect(entries.first()).toBeVisible();
+      await expect(entries.last()).toBeVisible();
+
+      const card = entries.first().locator('xpath=../..');
+      await expect(card.getByText(`${humidity}%`)).toBeVisible();
+
+      const row = entries.last().locator('xpath=../..');
+      await expect(
+        row.getByText(new RegExp(`^${temp}°`)).filter({ visible: true })
+      ).toBeVisible();
+    }
   });
 
   test('flood control projects page should load', async ({ page }) => {
