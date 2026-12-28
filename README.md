@@ -252,7 +252,7 @@ after a category is added or retired:
    `?category=` links. Add or remove the link. A stale link resolves silently
    as an unfiltered directory.
 3. **Footer** (`src/components/v2/layout/Footer.tsx`) — curated top-5; usually
-   skip. (Its `revenue-taxation` link is already broken — not a taxonomy slug.)
+   skip.
 4. **Guides** (`src/data/guides/*.md`) — only if a guide references it.
 5. **Hero quick links** (`src/components/v2/home/Hero.tsx`) — three curated
    category/subcategory pairs. Only relevant if one is retired.
