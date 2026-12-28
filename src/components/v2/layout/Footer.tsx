@@ -48,7 +48,7 @@ const Footer: FC = () => {
     },
     {
       label: t('footerNav.taxesBir', 'Taxes & BIR'),
-      href: '/services?category=revenue-taxation',
+      href: '/services?category=tax',
     },
     {
       label: t('footerNav.healthPhilhealth', 'Health & PhilHealth'),
