@@ -1,4 +1,4 @@
-import { FC, FormEvent, useState } from 'react';
+import { FC, FormEvent, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MailIcon, MenuIcon, SearchIcon, XIcon } from 'lucide-react';
@@ -14,6 +14,20 @@ const LogoRow: FC<Props> = ({ isMobileOpen, onToggleMobile }) => {
   const { t } = useTranslation('common');
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
+
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  // Escape closes the mobile menu and returns focus to the Menu button
+  useEffect(() => {
+    if (!isMobileOpen) return;
+    const handler = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      onToggleMobile();
+      menuButtonRef.current?.focus();
+    };
+    document.addEventListener('keydown', handler);
+    return () => document.removeEventListener('keydown', handler);
+  }, [isMobileOpen, onToggleMobile]);
 
   // Global search — always lands on /search, with ?q= when something was typed.
   const handleSearch = (e: FormEvent) => {
@@ -78,6 +92,7 @@ const LogoRow: FC<Props> = ({ isMobileOpen, onToggleMobile }) => {
         </Button>
 
         <Button
+          ref={menuButtonRef}
           variant='ghost'
           size='sm'
           onClick={onToggleMobile}
