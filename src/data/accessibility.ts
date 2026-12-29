@@ -104,7 +104,7 @@ export const ACCESSIBILITY_CHECKLIST: ChecklistGroup[] = [
         id: 'keyboard',
         title: 'Complete keyboard navigation',
         detail:
-          'There is no working skip-to-content link. The services search field lacks a visible focus indicator, and Escape does not close the mobile navigation.',
+          'There is no working skip-to-content link, and the services search field lacks a visible focus indicator.',
         next: 'Add a working skip link, visible focus, and reliable menu focus handling; then check complete tasks, including the chatbot, without a mouse.',
       },
       {

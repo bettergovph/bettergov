@@ -13,7 +13,7 @@ const SYSTEM_PROVIDES = [
   },
   {
     title: 'Keyboard behaviour to verify',
-    body: 'Some components include focus styles, but the services search field lacks a visible indicator. Skip navigation and mobile-menu dismissal also need work. Test each complete interaction with a keyboard.',
+    body: 'Some components include focus styles, but the services search field lacks a visible indicator. Skip navigation also needs work. Test each complete interaction with a keyboard.',
   },
   {
     title: 'Semantic structure',
