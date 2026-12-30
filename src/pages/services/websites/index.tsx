@@ -5,6 +5,7 @@ import Flag from '../../../components/v2/ui/Flag';
 import PageMasthead from '../../../components/v2/layout/PageMasthead';
 import websitesData from '../../../data/websites.json';
 import SectionHeader from '../../../components/v2/ui/SectionHeader';
+import { fold } from '../../../lib/siteSearch';
 
 interface Website {
   name: string;
@@ -58,13 +59,13 @@ const WebsitesDirectory: FC = () => {
   }, []);
 
   const filtered = useMemo(() => {
-    const q = search.toLowerCase();
+    const q = fold(search);
     return (websitesData as Website[]).filter(w => {
       const matchSearch =
         !q ||
-        w.name.toLowerCase().includes(q) ||
-        (w.website && w.website.toLowerCase().includes(q)) ||
-        (w.parent_department && w.parent_department.toLowerCase().includes(q));
+        fold(w.name).includes(q) ||
+        (w.website && fold(w.website).includes(q)) ||
+        (w.parent_department && fold(w.parent_department).includes(q));
       const matchType = !selectedType || w.type === selectedType;
       return matchSearch && matchType;
     });

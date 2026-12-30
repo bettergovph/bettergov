@@ -6,6 +6,7 @@ import Container from '../../../components/v2/ui/Container';
 import Eyebrow from '../../../components/v2/ui/Eyebrow';
 import PageMasthead from '../../../components/v2/layout/PageMasthead';
 import { titleCase } from '../../../lib/directory';
+import { fold } from '../../../lib/siteSearch';
 
 type Committee = {
   committee: string;
@@ -30,9 +31,9 @@ const SenateCommitteesPage: FC = () => {
       a.committee.localeCompare(b.committee)
     );
     if (!q.trim()) return sorted;
-    const n = q.toLowerCase();
+    const n = fold(q);
     return sorted.filter(c =>
-      `${c.committee} ${c.chairperson}`.toLowerCase().includes(n)
+      fold(`${c.committee} ${c.chairperson}`).includes(n)
     );
   }, [committees, q]);
 
