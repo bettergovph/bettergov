@@ -1261,7 +1261,7 @@
     "office_type": "Government-Owned And/Or -Controlled Corporations (GOCCs)",
     "name": "GOVERNMENT SERVICE INSURANCE SYSTEM",
     "address": "Financial Center, Pasay City",
-    "phone": "8845-4747",
+    "trunklines": ["(02) 8847-4747"],
     "website": "www.gsis.gov.ph",
     "officials": [
       {
@@ -1983,7 +1983,7 @@
     "office_type": "Government-Owned And/Or -Controlled Corporations (GOCCs)",
     "name": "PHILIPPINE HEALTH INSURANCE CORPORATION",
     "address": "22/F-24/F BPI Philam Life Makati, 6811 Ayala Avenue, Makati City",
-    "phone": "8662-2588",
+    "trunklines": ["(02) 8662-2588"],
     "website": "www.philhealth.gov.ph",
     "officials": [
       {
@@ -2365,7 +2365,7 @@
     "office_type": "Government-Owned And/Or -Controlled Corporations (GOCCs)",
     "name": "SOCIAL SECURITY SYSTEM",
     "address": "SSS Bldg., East Avenue, Diliman, Quezon City",
-    "phone": "8709-7198",
+    "trunklines": ["1455"],
     "website": "www.sss.gov.ph",
     "officials": [
       {
