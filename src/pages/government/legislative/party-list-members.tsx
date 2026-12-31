@@ -34,9 +34,7 @@ const PartyListMembersPage: FC = () => {
     const sorted = [...members].sort((a, b) => a.name.localeCompare(b.name));
     if (!q.trim()) return sorted;
     const n = fold(q);
-    return sorted.filter(m =>
-      fold(`${m.name} ${m.party_list}`).includes(n)
-    );
+    return sorted.filter(m => fold(`${m.name} ${m.party_list}`).includes(n));
   }, [members, q]);
 
   return (
