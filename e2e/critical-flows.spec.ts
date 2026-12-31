@@ -2,6 +2,22 @@ import { test, expect } from '@playwright/test';
 import { mobileCheck } from './utils/device';
 
 test.describe('Critical User Flows', () => {
+  test('find Parañaque with or without ñ', async ({ page }) => {
+    await page.goto('/government/local/national-capital-region');
+    const search = page.getByPlaceholder(
+      'Search cities, municipalities, or officials'
+    );
+    for (const query of ['Paranaque', 'Parañaque']) {
+      await search.fill(query);
+      await expect(
+        page.getByRole('heading', { name: /parañaque/i })
+      ).toBeVisible();
+      await expect(page.getByRole('heading', { name: /makati/i })).toHaveCount(
+        0
+      );
+    }
+  });
+
   test('National ID quick link should work', async ({ page }) => {
     await page.goto('/');
 

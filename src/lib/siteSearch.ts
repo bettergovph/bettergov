@@ -48,7 +48,7 @@ const TYPE_ORDER: Record<SitePage['type'], number> = {
 const WORD = /[\p{L}\p{N}]+/gu;
 
 /** Lowercase without diacritics, one output character per input letter. */
-const fold = (s: string) =>
+export const fold = (s: string) =>
   s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 const words = (s: string | undefined) => (s ? (fold(s).match(WORD) ?? []) : []);

@@ -15,6 +15,7 @@ import Flag from '../../../components/v2/ui/Flag';
 import DetailHeader from '../../../components/v2/directory/DetailHeader';
 import { titleCase } from '../../../lib/directory';
 import LguUpdateNotice from './components/LguUpdateNotice';
+import { fold } from '../../../lib/siteSearch';
 
 type Unit = {
   name: string;
@@ -91,11 +92,11 @@ const RegionalLGUPage: FC = () => {
   const results = useMemo(() => {
     const sorted = [...units].sort((a, b) => a.name.localeCompare(b.name));
     if (!q.trim()) return sorted;
-    const n = q.toLowerCase();
+    const n = fold(q);
     return sorted.filter(u =>
-      `${u.name} ${u.province ?? ''} ${u.mayor?.name ?? ''} ${u.viceMayor?.name ?? ''}`
-        .toLowerCase()
-        .includes(n)
+      fold(
+        `${u.name} ${u.province ?? ''} ${u.mayor?.name ?? ''} ${u.viceMayor?.name ?? ''}`
+      ).includes(n)
     );
   }, [units, q]);
 

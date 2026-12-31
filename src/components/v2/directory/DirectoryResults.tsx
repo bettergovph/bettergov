@@ -12,6 +12,7 @@ import Eyebrow from '../ui/Eyebrow';
 import Flag from '../ui/Flag';
 import { cn } from '../../../lib/utils';
 import type { DirectoryEntry } from '../../../lib/directory';
+import { fold } from '../../../lib/siteSearch';
 
 type View = 'list' | 'grid';
 
@@ -48,11 +49,9 @@ const DirectoryResults: FC<Props> = ({
   const results = useMemo(() => {
     const sorted = [...entries].sort((a, b) => a.name.localeCompare(b.name));
     if (!q.trim()) return sorted;
-    const n = q.toLowerCase();
+    const n = fold(q);
     return sorted.filter(e =>
-      `${e.name} ${e.abbr ?? ''} ${e.head ?? ''} ${e.branch}`
-        .toLowerCase()
-        .includes(n)
+      fold(`${e.name} ${e.abbr ?? ''} ${e.head ?? ''} ${e.branch}`).includes(n)
     );
   }, [entries, q]);
 

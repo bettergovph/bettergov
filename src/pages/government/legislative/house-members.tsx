@@ -7,6 +7,7 @@ import Container from '../../../components/v2/ui/Container';
 import Eyebrow from '../../../components/v2/ui/Eyebrow';
 import Flag from '../../../components/v2/ui/Flag';
 import PageMasthead from '../../../components/v2/layout/PageMasthead';
+import { fold } from '../../../lib/siteSearch';
 
 type HouseMember = {
   name: string;
@@ -42,9 +43,9 @@ const HouseMembersPage: FC = () => {
     let r = [...members];
     if (province !== 'All') r = r.filter(m => m.province_city === province);
     if (q.trim()) {
-      const n = q.toLowerCase();
+      const n = fold(q);
       r = r.filter(m =>
-        `${m.name} ${m.district} ${m.province_city}`.toLowerCase().includes(n)
+        fold(`${m.name} ${m.district} ${m.province_city}`).includes(n)
       );
     }
     return r.sort(

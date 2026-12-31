@@ -7,6 +7,7 @@ import Container from '../../../components/v2/ui/Container';
 import Eyebrow from '../../../components/v2/ui/Eyebrow';
 import Flag from '../../../components/v2/ui/Flag';
 import PageMasthead from '../../../components/v2/layout/PageMasthead';
+import { fold } from '../../../lib/siteSearch';
 
 type PartyListMember = {
   name: string;
@@ -32,10 +33,8 @@ const PartyListMembersPage: FC = () => {
   const results = useMemo(() => {
     const sorted = [...members].sort((a, b) => a.name.localeCompare(b.name));
     if (!q.trim()) return sorted;
-    const n = q.toLowerCase();
-    return sorted.filter(m =>
-      `${m.name} ${m.party_list}`.toLowerCase().includes(n)
-    );
+    const n = fold(q);
+    return sorted.filter(m => fold(`${m.name} ${m.party_list}`).includes(n));
   }, [members, q]);
 
   return (
