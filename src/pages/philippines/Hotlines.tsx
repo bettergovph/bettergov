@@ -6,6 +6,7 @@ import Eyebrow from '../../components/v2/ui/Eyebrow';
 import Flag from '../../components/v2/ui/Flag';
 import PageMasthead from '../../components/v2/layout/PageMasthead';
 import ReportHotlineModal from '../../components/ReportHotlineModal';
+import { telHref } from '../../lib/phone';
 import { cn } from '../../lib/utils';
 
 interface Hotline {
@@ -217,21 +218,34 @@ const Hotlines: FC = () => {
                       )}
                     </div>
                     <div className='flex flex-col gap-2 border-l border-ed-rule pl-5 max-md:border-l-0 max-md:pl-0 max-md:pt-2'>
-                      {h.numbers.map((n, idx) => (
-                        <a
-                          key={idx}
-                          href={`tel:${n.replace(/[^0-9+]/g, '')}`}
-                          className={cn(
-                            'inline-flex items-center gap-2 font-mono-ed text-[15px] font-medium no-underline',
-                            isCritical
-                              ? 'text-ed-red hover:text-ed-red-ink'
-                              : 'text-ed-navy hover:text-ed-navy-ink'
-                          )}
-                        >
-                          <PhoneIcon size={14} className='shrink-0' />
-                          <span>{n}</span>
-                        </a>
-                      ))}
+                      {h.numbers.map((n, idx) => {
+                        const href = telHref(n);
+                        if (!href) {
+                          return (
+                            <span
+                              key={idx}
+                              className='font-mono-ed text-[15px] font-medium text-ed-ink-2'
+                            >
+                              {n}
+                            </span>
+                          );
+                        }
+                        return (
+                          <a
+                            key={idx}
+                            href={href}
+                            className={cn(
+                              'inline-flex items-center gap-2 font-mono-ed text-[15px] font-medium no-underline',
+                              isCritical
+                                ? 'text-ed-red hover:text-ed-red-ink'
+                                : 'text-ed-navy hover:text-ed-navy-ink'
+                            )}
+                          >
+                            <PhoneIcon size={14} className='shrink-0' />
+                            <span>{n}</span>
+                          </a>
+                        );
+                      })}
                     </div>
                   </li>
                 );

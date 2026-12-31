@@ -2,6 +2,7 @@ import { FC } from 'react';
 import { Link } from 'react-router-dom';
 import { PhoneIcon, ChevronRightIcon, AlertCircleIcon } from 'lucide-react';
 import { criticalHotlines } from '../../data/cms';
+import { telHref } from '../../lib/phone';
 
 interface CriticalHotlinesWidgetProps {
   maxItems?: number;
@@ -33,16 +34,26 @@ const CriticalHotlinesWidget: FC<CriticalHotlinesWidgetProps> = ({
             <div key={index} className='flex flex-col'>
               <span className='font-medium text-gray-900'>{hotline.name}</span>
               <div className='mt-1 space-y-1'>
-                {hotline.numbers.map((number, idx) => (
-                  <a
-                    key={idx}
-                    href={`tel:${number.replace(/\D/g, '')}`}
-                    className='flex items-center text-blue-600 hover:underline'
-                  >
-                    <PhoneIcon className='h-3 w-3 mr-1' />
-                    <span className='text-sm'>{number}</span>
-                  </a>
-                ))}
+                {hotline.numbers.map((number, idx) => {
+                  const href = telHref(number);
+                  if (!href) {
+                    return (
+                      <span key={idx} className='block text-sm text-gray-800'>
+                        {number}
+                      </span>
+                    );
+                  }
+                  return (
+                    <a
+                      key={idx}
+                      href={href}
+                      className='flex items-center text-blue-600 hover:underline'
+                    >
+                      <PhoneIcon className='h-3 w-3 mr-1' />
+                      <span className='text-sm'>{number}</span>
+                    </a>
+                  );
+                })}
               </div>
             </div>
           ))}
