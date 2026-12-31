@@ -378,24 +378,28 @@ const TableHits: FC<{ filters: FilterState; searchTerm: string }> = ({
     }
   };
 
-  const SortHeader: FC<{ field: string; label: string }> = ({
-    field,
-    label,
-  }) => {
+  const renderSortHeader = (field: string, label: string) => {
     const isActive = sortField === field;
+    const direction = sortDirection === 'asc' ? 'ascending' : 'descending';
 
     return (
       <th
-        className='px-4 py-3 text-left text-xs font-medium uppercase tracking-wider cursor-pointer'
-        onClick={() => handleSort(field)}
+        className='relative'
+        scope='col'
+        aria-sort={isActive ? direction : undefined}
       >
-        <div className='flex items-center'>
+        <button
+          type='button'
+          className='flex w-full items-center px-4 py-3 text-left text-xs font-medium uppercase tracking-wider cursor-pointer before:absolute before:inset-0 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-700'
+          onClick={() => handleSort(field)}
+        >
           <span className={`${isActive ? 'text-blue-600' : 'text-gray-800'}`}>
             {label}
           </span>
           {isActive ? (
             sortDirection === 'asc' ? (
               <svg
+                aria-hidden='true'
                 className='w-3 h-3 ml-1 text-blue-600'
                 fill='none'
                 stroke='currentColor'
@@ -411,6 +415,7 @@ const TableHits: FC<{ filters: FilterState; searchTerm: string }> = ({
               </svg>
             ) : (
               <svg
+                aria-hidden='true'
                 className='w-3 h-3 ml-1 text-blue-600'
                 fill='none'
                 stroke='currentColor'
@@ -426,9 +431,12 @@ const TableHits: FC<{ filters: FilterState; searchTerm: string }> = ({
               </svg>
             )
           ) : (
-            <ArrowUpDown className='w-3 h-3 ml-1 text-gray-400' />
+            <ArrowUpDown
+              aria-hidden='true'
+              className='w-3 h-3 ml-1 text-gray-400'
+            />
           )}
-        </div>
+        </button>
       </th>
     );
   };
@@ -461,17 +469,14 @@ const TableHits: FC<{ filters: FilterState; searchTerm: string }> = ({
         <table className='min-w-full divide-y divide-gray-200'>
           <thead className='bg-gray-50'>
             <tr>
-              <SortHeader
-                field='ProjectDescription'
-                label='Project Description'
-              />
-              <SortHeader field='InfraYear' label='Year' />
-              <SortHeader field='Region' label='Region' />
-              <SortHeader field='Province' label='Province' />
-              <SortHeader field='Municipality' label='Municipality' />
-              <SortHeader field='TypeofWork' label='Type of Work' />
-              <SortHeader field='Contractor' label='Contractor' />
-              <SortHeader field='ContractCost' label='Contract Cost' />
+              {renderSortHeader('ProjectDescription', 'Project Description')}
+              {renderSortHeader('InfraYear', 'Year')}
+              {renderSortHeader('Region', 'Region')}
+              {renderSortHeader('Province', 'Province')}
+              {renderSortHeader('Municipality', 'Municipality')}
+              {renderSortHeader('TypeofWork', 'Type of Work')}
+              {renderSortHeader('Contractor', 'Contractor')}
+              {renderSortHeader('ContractCost', 'Contract Cost')}
             </tr>
           </thead>
           <tbody className='bg-white divide-y divide-gray-200'>
