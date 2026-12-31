@@ -44,7 +44,7 @@ Mixed-income earners who already have a TIN from employment do not get a new TIN
 ## What happens next
 - **Digital TIN ID:** From 24 April 2026, the BIR Digital TIN ID is available in the eGovPH app. The ORUS Digital TIN ID counts as a valid government ID ([RMC 34-2026](https://bir-cdn.bir.gov.ph/BIR/pdf/RMC%20NO.%2034-2026.pdf), 28 Apr 2026).
 - **Self-employed:** Ask your RDO to confirm the tax returns and filing deadlines that apply to your business after registration.
-- **Registration seal badge:** Businesses must display the BIR Registration Seal badge. The deadline was extended to 31 October 2026 ([RMC 99-2026](https://bir-cdn.bir.gov.ph/BIR/pdf/RMC%20No.%2099-2026.pdf), 24 Sep 2026).
+- **Registration seal badge:** The BIR suspended the mandatory online display of the Registration Seal Badge from 31 October 2026 until further notice ([PNA](https://www.pna.gov.ph/article/bir-suspends-online-registration-badge-rule-over-privacy-concerns)). There are no penalties solely for failing to display it during the suspension. Taxpayers who already have a badge may keep displaying it voluntarily.
 - **No yearly fee:** The ₱500 Annual Registration Fee was removed from 22 January 2024. You no longer need Form 0605 for it ([RMC 14-2024](https://bir-cdn.bir.gov.ph/local/pdf/RMC%20No.%2014-2024.pdf); [RR 7-2024](https://bir-cdn.bir.gov.ph/BIR/pdf/RR%20No.%207-%202024.pdf)).
 - **Late registration:** Contact your RDO for the applicable requirements and an assessment of any penalties.
 ## Common problems and where to get help
@@ -60,6 +60,6 @@ Mixed-income earners who already have a TIN from employment do not get a new TIN
 5. Revenue Memorandum Circular No. 97-2025 (revised registration forms), [https://bir-cdn.bir.gov.ph/BIR/pdf/RMC%20No.%2097-2025.pdf](https://bir-cdn.bir.gov.ph/BIR/pdf/RMC%20No.%2097-2025.pdf), BIR, 30 Oct 2025, accessed 9 Oct 2026.
 6. Revenue Memorandum Circular No. 74-2025 (registration checklist), [https://bir-cdn.bir.gov.ph/BIR/pdf/RMC%20No.%2074-2025.pdf](https://bir-cdn.bir.gov.ph/BIR/pdf/RMC%20No.%2074-2025.pdf), BIR, 18 Jul 2025, accessed 9 Oct 2026.
 7. Revenue Memorandum Circular No. 34-2026 (BIR Digital TIN ID in the eGovPH app), [https://bir-cdn.bir.gov.ph/BIR/pdf/RMC%20NO.%2034-2026.pdf](https://bir-cdn.bir.gov.ph/BIR/pdf/RMC%20NO.%2034-2026.pdf), BIR, 28 Apr 2026, accessed 9 Oct 2026.
-8. Revenue Memorandum Circular No. 99-2026 (registration seal badge deadline), [https://bir-cdn.bir.gov.ph/BIR/pdf/RMC%20No.%2099-2026.pdf](https://bir-cdn.bir.gov.ph/BIR/pdf/RMC%20No.%2099-2026.pdf), BIR, 24 Sep 2026, accessed 9 Oct 2026.
+8. "BIR suspends online registration badge rule over privacy concerns", [https://www.pna.gov.ph/article/bir-suspends-online-registration-badge-rule-over-privacy-concerns](https://www.pna.gov.ph/article/bir-suspends-online-registration-badge-rule-over-privacy-concerns), Philippine News Agency, 26 Oct 2026, accessed 31 Dec 2026.
 9. Online Registration and Update System (ORUS), [https://orus.bir.gov.ph](https://orus.bir.gov.ph), BIR, accessed 9 Oct 2026.
 10. Contact Us, [https://www.bir.gov.ph/contactus](https://www.bir.gov.ph/contactus), BIR, accessed 9 Oct 2026.

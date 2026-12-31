@@ -24,11 +24,10 @@ The Pag-IBIG Membership ID (MID) number is your permanent Pag-IBIG account numbe
 ## Common problems and where to get help
 - **Two MID numbers:** ask Pag-IBIG to merge your records. Do not register again.
 - **Contributions not posted:** check your records in Virtual Pag-IBIG, then ask your employer for proof of remittance. [\[3\]](https://www.pagibigfundservices.com/virtualpagibig/FAQs.aspx)
-**Help:** Email [contactus@pagibigfund.gov.ph](mailto:contactus@pagibigfund.gov.ph). [\[3\]](https://www.pagibigfundservices.com/virtualpagibig/FAQs.aspx) Hotline (02) 8724-4244. [\[5\]](https://www.asean-ssa.org/files/ASSA%20Recognition%20Award/2024/Pag_IBIG_Fund_Philippines_Elevating_the_Customer_Service_Experience_for_16_Million_Filipino_Workers.pdf)
+**Help:** Email [contactus@pagibigfund.gov.ph](mailto:contactus@pagibigfund.gov.ph) or call the hotline at (02) 8724-4244. [\[3\]](https://www.pagibigfundservices.com/virtualpagibig/FAQs.aspx)
 
 ## References
 1. HDMF Circular No. 460 (15 January 2024), increase in Maximum Fund Salary. Pag-IBIG Fund. Copy hosted at [https://mpm.ph/wp-content/uploads/2024/01/HDMF-Circular-No.-460-Pag-ibig-HDMF-Table-2024.pdf](https://mpm.ph/wp-content/uploads/2024/01/HDMF-Circular-No.-460-Pag-ibig-HDMF-Table-2024.pdf). (accessed 9 Oct 2026)
 2. Republic Act No. 9679, Home Development Mutual Fund Law of 2009. Lawphil. [https://lawphil.net/statutes/repacts/ra2009/ra_9679_2009.html](https://lawphil.net/statutes/repacts/ra2009/ra_9679_2009.html) (accessed 9 Oct 2026)
-3. Virtual Pag-IBIG FAQs. Pag-IBIG Fund. [https://www.pagibigfundservices.com/virtualpagibig/FAQs.aspx](https://www.pagibigfundservices.com/virtualpagibig/FAQs.aspx) (accessed 9 Oct 2026)
+3. Virtual Pag-IBIG FAQs. Pag-IBIG Fund. [https://www.pagibigfundservices.com/virtualpagibig/FAQs.aspx](https://www.pagibigfundservices.com/virtualpagibig/FAQs.aspx) (accessed 31 Dec 2026)
 4. Online Membership Registration. Pag-IBIG Fund. [https://www.pagibigfundservices.com/OnlineMembershipRegistration](https://www.pagibigfundservices.com/OnlineMembershipRegistration). (accessed 9 Oct 2026)
-5. Pag-IBIG Fund Philippines: Elevating the Customer Service Experience (ASSA Recognition Award 2024). ASEAN Social Security Association. [https://www.asean-ssa.org/files/ASSA%20Recognition%20Award/2024/Pag_IBIG_Fund_Philippines_Elevating_the_Customer_Service_Experience_for_16_Million_Filipino_Workers.pdf](https://www.asean-ssa.org/files/ASSA%20Recognition%20Award/2024/Pag_IBIG_Fund_Philippines_Elevating_the_Customer_Service_Experience_for_16_Million_Filipino_Workers.pdf) (accessed 9 Oct 2026)

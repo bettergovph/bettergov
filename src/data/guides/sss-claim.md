@@ -1,6 +1,6 @@
 > **Who this is for:** SSS members retiring or with a disability, and the beneficiaries of a member who has died.
 >
-> **Retirement:** You qualify at 60 if you are separated from work or have stopped self-employment, or at 65 regardless. For a monthly pension, you need at least 120 monthly contributions. With fewer, you get a lump sum. [\[1\]](https://lawphil.net/statutes/repacts/ra2019/ra_11199_2019.html)
+> **Retirement:** You qualify at 60 if you are separated from work or have stopped self-employment, or at 65 regardless. Special rules allow underground or surface mineworkers to retire from age 50, and racehorse jockeys from 55, subject to the employment and effectivity conditions on the SSS retirement page. For a monthly pension, you need at least 120 monthly contributions. With fewer, you get a lump sum. [\[1\]](https://lawphil.net/statutes/repacts/ra2019/ra_11199_2019.html) [\[2\]](https://www.sss.gov.ph/retirement-benefit/)
 >
 > **Death or disability:** These become a monthly pension if at least 36 monthly contributions were paid before the semester of the death or disability. Otherwise they are paid as a lump sum. [\[1\]](https://lawphil.net/statutes/repacts/ra2019/ra_11199_2019.html)
 >
@@ -9,7 +9,9 @@
 > **Application and follow-up:** File retirement claims through My.SSS. For death or disability claims, contact an SSS branch about the application and expected processing time. [\[2\]](https://www.sss.gov.ph/retirement-benefit/) [\[4\]](https://www.sss.gov.ph/death-benefit/)
 
 ## How much you get
-- **Minimum monthly pension:** ₱1,200 with at least 10 credited years of service, or ₱2,400 with at least 20 credited years. [\[1\]](https://lawphil.net/statutes/repacts/ra2019/ra_11199_2019.html)
+- **Minimum retirement pension:** The base minimum is ₱1,200 with at least 10 credited years of service, or ₱2,400 with at least 20 credited years. Retirement pensioners also receive a ₱1,000 additional benefit, making the cash minimum ₱2,200 or ₱3,400 before any applicable pension increase. [\[1\]](https://lawphil.net/statutes/repacts/ra2019/ra_11199_2019.html) [\[2\]](https://www.sss.gov.ph/retirement-benefit/)
+- **Disability minimum:** The base disability pension is ₱1,000 with fewer than 10 credited years, ₱1,200 with at least 10, and ₱2,400 with at least 20. Add the ₱1,000 additional benefit and ₱500 supplemental disability allowance, and the cash minimum is ₱2,500, ₱2,700, or ₱3,900 before any applicable pension increase. [\[3\]](https://www.sss.gov.ph/disability-benefit/)
+- **Survivorship pension:** Survivorship pensioners also receive a ₱1,000 additional benefit on top of their monthly pension. [\[4\]](https://www.sss.gov.ph/death-benefit/)
 - **Dependent's pension:** 10% of your monthly pension or ₱250, whichever is higher, for each minor child, up to 5 children. [\[1\]](https://lawphil.net/statutes/repacts/ra2019/ra_11199_2019.html)
 - **13th-month pension:** paid every December. [\[2\]](https://www.sss.gov.ph/retirement-benefit/)
 - **Lump-sum option:** retirees may take the first 18 months as a discounted lump sum. [\[1\]](https://lawphil.net/statutes/repacts/ra2019/ra_11199_2019.html)

@@ -73,7 +73,7 @@ describe('guides', () => {
     ).toBeGreaterThan(0);
     expect(container.querySelector('time')).toHaveAttribute(
       'datetime',
-      '2026-10-09'
+      '2026-12-31'
     );
     const navigation = screen.getByRole('navigation', { name: 'On this page' });
     for (const link of within(navigation).getAllByRole('link')) {
