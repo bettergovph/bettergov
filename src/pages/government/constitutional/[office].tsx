@@ -1,5 +1,6 @@
 import { FC } from 'react';
 import { useParams } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import constitutionalData from '../../../data/directory/constitutional.json';
 import Container from '../../../components/v2/ui/Container';
 import SectionHeader from '../../../components/v2/ui/SectionHeader';
@@ -19,6 +20,24 @@ type Constitutional = {
   website?: string;
   email?: string;
   officials?: OfficialRow[];
+};
+
+const MAX_DESCRIPTION_LENGTH = 155;
+
+const firstSentence = (text: string): string => {
+  const match = text.trim().match(/^([\s\S]+?[.!?])(?:\s|$)/);
+  return match ? match[1] : text.trim();
+};
+
+const truncateDescription = (text: string): string => {
+  const normalized = text.replace(/\s+/g, ' ').trim();
+  if (normalized.length <= MAX_DESCRIPTION_LENGTH) return normalized;
+  const cut = normalized.slice(0, MAX_DESCRIPTION_LENGTH - 1);
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${(lastSpace > 0 ? cut.slice(0, lastSpace) : cut).replace(
+    /[.,;:!?-]+$/,
+    ''
+  )}…`;
 };
 
 const ConstitutionalOfficePage: FC = () => {
@@ -44,9 +63,18 @@ const ConstitutionalOfficePage: FC = () => {
   }
 
   const displayName = titleCase(office.name);
+  const description = truncateDescription(
+    office.description?.trim()
+      ? firstSentence(office.description)
+      : `Contact details and officials for the ${displayName} in the BETTERGOV.PH government directory.`
+  );
 
   return (
     <main className='min-h-screen bg-white font-sans-ed text-ed-ink antialiased'>
+      <Helmet>
+        <title>{`${displayName} | BETTERGOV.PH`}</title>
+        <meta name='description' content={description} />
+      </Helmet>
       <DetailHeader
         breadcrumbs={[
           { label: 'Directory', to: '/government' },
