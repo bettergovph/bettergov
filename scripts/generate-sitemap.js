@@ -139,6 +139,7 @@ function loadData() {
     const diplomatic = JSON.parse(fs.readFileSync(diplomaticPath, 'utf8'));
     const executive = JSON.parse(fs.readFileSync(executivePath, 'utf8'));
     const judicial = JSON.parse(fs.readFileSync(judicialPath, 'utf8'));
+    const visaTypes = JSON.parse(fs.readFileSync(visaTypesPath, 'utf8'));
 
     // The LGU router resolves a region by its data filename first (pathToSlug
     // in src/lib/lgu.ts), so the filename is the canonical slug.
@@ -174,6 +175,7 @@ function loadData() {
       executive,
       judicial,
       lguRegions,
+      visaTypes,
     };
   } catch (error) {
     console.error('Error loading data:', error);
@@ -239,22 +241,15 @@ function generateGovernmentUrls(siteUrl, governmentData) {
     governmentData.constitutional &&
     Array.isArray(governmentData.constitutional)
   ) {
-    // Filter out GOCCs and SUCs for individual office pages
-    const constitutionalOffices = governmentData.constitutional.filter(
-      office =>
-        office.slug &&
-        !office.office_type?.includes('Government-Owned') &&
-        !office.office_type?.includes('GOCCs') &&
-        !office.office_type?.includes('State Universities') &&
-        !office.office_type?.includes('SUCs')
-    );
-
-    constitutionalOffices.forEach(office => {
-      urls.add({
-        url: `${siteUrl}/government/constitutional/${encodeURIComponent(office.slug)}`,
-        priority: '0.6',
-        changefreq: 'monthly',
-      });
+    // Every office has a detail page, including GOCCs and SUCs.
+    governmentData.constitutional.forEach(office => {
+      if (office.slug) {
+        urls.add({
+          url: `${siteUrl}/government/constitutional/${encodeURIComponent(office.slug)}`,
+          priority: '0.6',
+          changefreq: 'monthly',
+        });
+      }
     });
 
     // Add GOCCs and SUCs special pages
@@ -338,6 +333,24 @@ function generateGovernmentUrls(siteUrl, governmentData) {
   ];
 
   diplomaticPages.forEach(page => urls.add(page));
+
+  // Every visa type has a detail page at /travel/visa-types/<id>.
+  if (
+    governmentData.visaTypes &&
+    Array.isArray(governmentData.visaTypes.categories)
+  ) {
+    governmentData.visaTypes.categories.forEach(category => {
+      (category.visaTypes || []).forEach(visa => {
+        if (visa.id) {
+          urls.add({
+            url: `${siteUrl}/travel/visa-types/${encodeURIComponent(visa.id)}`,
+            priority: '0.6',
+            changefreq: 'monthly',
+          });
+        }
+      });
+    });
+  }
 
   // Regional LGU pages, one per file in src/data/directory/lgu/
   if (governmentData.lguRegions && Array.isArray(governmentData.lguRegions)) {
@@ -739,6 +752,7 @@ function main() {
       executive,
       judicial,
       lguRegions,
+      visaTypes,
     } = loadData();
 
     // Prepare government data object
@@ -750,6 +764,7 @@ function main() {
       executive,
       judicial,
       lguRegions,
+      visaTypes,
     };
 
     // Generate URLs
